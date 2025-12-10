@@ -1,0 +1,156 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.JobListPage"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             xmlns:models="clr-namespace:WeCare.CoreLib.Models;assembly=WeCare.CoreLib"
+             x:DataType="vm:JobListViewModel"
+             Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="☰" 
+                     Order="Primary" 
+                     Priority="0"
+                     Clicked="OnBurgerMenuClicked"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid BackgroundColor="{AppThemeBinding Light=#F8F9FA, Dark=#1A1A1A}">
+        
+        <RefreshView IsRefreshing="{Binding IsBusy}" 
+                     Command="{Binding LoadJobsCommand}">
+            
+            <CollectionView ItemsSource="{Binding Jobs}" 
+                           BackgroundColor="Transparent"
+                           SelectionMode="None">
+                
+                <CollectionView.Header>
+                    <StackLayout Padding="20,20,20,10">
+                        <Label Text="Available Jobs" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+                        <Label Text="Select a job to view details and apply" 
+                               FontSize="14" 
+                               TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}" 
+                               Margin="0,5,0,15"/>
+                    </StackLayout>
+                </CollectionView.Header>
+
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Job">
+                        <Grid Padding="20,5">
+                            <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}" 
+                                   StrokeShape="RoundRectangle 12"
+                                   Padding="0"
+                                   Margin="0,5"
+                                   Shadow="{Shadow Brush={AppThemeBinding Light=#40000000, Dark=#60000000}, Offset='0,2', Radius=4, Opacity=0.3}">
+                                
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:JobListViewModel}}, Path=JobSelectedCommand}" 
+                                                         CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+
+                                <Grid ColumnDefinitions="Auto,*,Auto" 
+                                      ColumnSpacing="15" 
+                                      Padding="20,15">
+                                    
+                                            <!-- Service Icon -->
+                                    <Border Grid.Column="0" 
+                                           BackgroundColor="{AppThemeBinding Light=#E8F5E9, Dark=#2E7D32}" 
+                                           StrokeShape="RoundRectangle 25"
+                                           HeightRequest="50" 
+                                           WidthRequest="50" 
+                                           VerticalOptions="Center"
+                                           Padding="0">
+                                        <Label Text="💼" 
+                                               FontSize="24" 
+                                               HorizontalOptions="Center" 
+                                               VerticalOptions="Center"/>
+                                    </Border>
+                                    
+                                    <!-- Job Info -->
+                                    <VerticalStackLayout Grid.Column="1" 
+                                                       VerticalOptions="Center" 
+                                                       Spacing="3">
+                                        <Label Text="{Binding Title}" 
+                                               FontSize="16" 
+                                               FontAttributes="Bold" 
+                                               TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+                                        
+                                        <Label Text="{Binding ServiceType}" 
+                                               FontSize="13" 
+                                               TextColor="{AppThemeBinding Light=#4CAF50, Dark=#81C784}"
+                                               FontAttributes="Bold"/>
+                                        
+                                        <Label Text="{Binding Location}" 
+                                               FontSize="14" 
+                                               TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+                                        
+                                        <Label FontSize="14" 
+                                               TextColor="{AppThemeBinding Light=#FF6F00, Dark=#FFB74D}"
+                                               FontAttributes="Bold">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="R" />
+                                                    <Span Text="{Binding ProposedAmount, StringFormat='{0:F2}'}" />
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        
+                                        <Label Text="{Binding StartTime, StringFormat='Starts: {0:MMM dd, yyyy}'}" 
+                                               FontSize="12" 
+                                               TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"/>
+                                    </VerticalStackLayout>
+                                    
+                                    <!-- Arrow -->
+                                    <Label Grid.Column="2" 
+                                           Text="→" 
+                                           FontSize="18" 
+                                           TextColor="{AppThemeBinding Light=#2196F3, Dark=#64B5F6}" 
+                                           VerticalOptions="Center"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+
+                <CollectionView.EmptyView>
+                    <StackLayout VerticalOptions="Center" 
+                                HorizontalOptions="Center" 
+                                Padding="50">
+                        <Label Text="💼" 
+                               FontSize="60" 
+                               HorizontalOptions="Center" 
+                               TextColor="{AppThemeBinding Light=#CCCCCC, Dark=#555555}"/>
+                        <Label Text="No jobs available" 
+                               FontSize="18" 
+                               TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}" 
+                               HorizontalOptions="Center" 
+                               Margin="0,10,0,5"/>
+                        <Label Text="Pull to refresh or check back later" 
+                               FontSize="14" 
+                               TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}" 
+                               HorizontalOptions="Center"/>
+                    </StackLayout>
+                </CollectionView.EmptyView>
+
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading Indicator -->
+        <Border IsVisible="{Binding IsBusy}" 
+               BackgroundColor="{AppThemeBinding Light=#80FFFFFF, Dark=#80000000}" 
+               VerticalOptions="Center" 
+               HorizontalOptions="Center"
+               StrokeShape="RoundRectangle 10"
+               Padding="20">
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                 Color="{AppThemeBinding Light=#2196F3, Dark=#64B5F6}"/>
+                <Label Text="Loading jobs..." 
+                       VerticalOptions="Center" 
+                       TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+            </StackLayout>
+        </Border>
+    </Grid>
+</ContentPage>

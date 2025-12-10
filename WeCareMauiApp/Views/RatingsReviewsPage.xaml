@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.RatingsReviewsPage"
+             Title="Ratings and Reviews"
+             BackgroundColor="{AppThemeBinding Light=#F2F2F7, Dark=#000000}">
+    
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            
+            <!-- Header -->
+            <Label Text="Ratings &amp; Reviews" 
+                   FontSize="28" 
+                   FontAttributes="Bold" 
+                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+            
+            <!-- Overall Rating Card -->
+            <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                   CornerRadius="15" 
+                   Padding="20" 
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Overall Rating" 
+                           FontSize="18" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                        <Label Text="4.8" 
+                               FontSize="48" 
+                               FontAttributes="Bold" 
+                               TextColor="#007AFF" 
+                               VerticalOptions="Center"/>
+                        
+                        <VerticalStackLayout Spacing="5">
+                            <HorizontalStackLayout Spacing="3">
+                                <Image Source="star_fill.svg" WidthRequest="20" HeightRequest="20"/>
+                                <Image Source="star_fill.svg" WidthRequest="20" HeightRequest="20"/>
+                                <Image Source="star_fill.svg" WidthRequest="20" HeightRequest="20"/>
+                                <Image Source="star_fill.svg" WidthRequest="20" HeightRequest="20"/>
+                                <Image Source="star.svg" WidthRequest="20" HeightRequest="20"/>
+                            </HorizontalStackLayout>
+                            <Label Text="Based on 45 reviews" 
+                                   FontSize="12" 
+                                   TextColor="#8E8E93"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <!-- Reviews List -->
+            <Label Text="Recent Reviews" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+            
+            <!-- Sample Review 1 -->
+            <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                   CornerRadius="15" 
+                   Padding="15" 
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Frame Grid.Column="0" 
+                               BackgroundColor="#007AFF" 
+                               CornerRadius="20" 
+                               HeightRequest="40" 
+                               WidthRequest="40" 
+                               Padding="0">
+                            <Label Text="JD" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="White" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="John Doe" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                            <HorizontalStackLayout Spacing="3">
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        
+                        <Label Grid.Column="2" 
+                               Text="2 days ago" 
+                               FontSize="12" 
+                               TextColor="#8E8E93" 
+                               VerticalOptions="Start"/>
+                    </Grid>
+                    
+                    <Label Text="Excellent service! Very professional and caring. Highly recommend to anyone looking for quality care." 
+                           FontSize="14" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                </VerticalStackLayout>
+            </Frame>
+            
+            <!-- Sample Review 2 -->
+            <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                   CornerRadius="15" 
+                   Padding="15" 
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                        <Frame Grid.Column="0" 
+                               BackgroundColor="#34C759" 
+                               CornerRadius="20" 
+                               HeightRequest="40" 
+                               WidthRequest="40" 
+                               Padding="0">
+                            <Label Text="MS" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="White" 
+                                   HorizontalOptions="Center" 
+                                   VerticalOptions="Center"/>
+                        </Frame>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="Mary Smith" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                            <HorizontalStackLayout Spacing="3">
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star_fill.svg" WidthRequest="14" HeightRequest="14"/>
+                                <Image Source="star.svg" WidthRequest="14" HeightRequest="14"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        
+                        <Label Grid.Column="2" 
+                               Text="1 week ago" 
+                               FontSize="12" 
+                               TextColor="#8E8E93" 
+                               VerticalOptions="Start"/>
+                    </Grid>
+                    
+                    <Label Text="Great experience overall. Very punctual and attentive to detail." 
+                           FontSize="14" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                </VerticalStackLayout>
+            </Frame>
+            
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

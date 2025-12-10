@@ -1,0 +1,653 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.HomePage"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             xmlns:views="clr-namespace:WeCareMauiApp.Views"
+             xmlns:models="clr-namespace:WeCare.CoreLib.Models;assembly=WeCare.CoreLib"
+             x:DataType="vm:HomeViewModel"
+             Title="Home"
+             Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="0" Padding="0">
+                
+                <!-- Header Section -->
+                <Frame Background="{StaticResource PrimaryGradientBrush}" 
+       CornerRadius="0" 
+       Padding="20,50,20,25"
+       HasShadow="True">
+                    <VerticalStackLayout Spacing="20">
+
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="15">
+                            <VerticalStackLayout Grid.Column="0" VerticalOptions="Center">
+                                <Label Text="{Binding Title}" 
+                       FontSize="24" 
+                       FontAttributes="Bold" 
+                       TextColor="White"/>
+                                <Label Text="{Binding WelcomeMessage}" 
+                       FontSize="16" 
+                       TextColor="White" 
+                       Opacity="0.8"/>
+                            </VerticalStackLayout>
+                  
+   
+                <!-- Profile Button -->
+                            <Frame Grid.Column="1" 
+                                   BackgroundColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}" 
+                                   CornerRadius="25" 
+                                   HeightRequest="50" 
+                                   WidthRequest="50"
+                                   Padding="0"
+                                   HasShadow="True">
+                                <Frame.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                                </Frame.GestureRecognizers>
+                                <Image Source="{Binding ProfileImageSource}"
+                                       Aspect="AspectFill"
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center">
+                                    <!-- Clip to circular shape -->
+                                    <Image.Clip>
+                                        <EllipseGeometry Center="25,25" RadiusX="25" RadiusY="25"/>
+                                    </Image.Clip>
+                                </Image>
+                            </Frame>
+                        </Grid>
+                        
+                        <!-- Search Bar -->
+                        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}" 
+                               CornerRadius="35" 
+                               Padding="15,12"
+                               HasShadow="False">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                                <Image Source="search.svg"
+                                    Grid.Column="0" 
+                                       
+                                       VerticalOptions="Center"/>
+                                <Entry Grid.Column="1" 
+                                       Placeholder="{Binding IsCustomer, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Search for caregivers...|Search for jobs...'}" 
+                                       BackgroundColor="Transparent" 
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#000000}"
+                                       PlaceholderColor="#8E8E93"/>
+                                <Button Grid.Column="2" 
+                                        Text="Search" 
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark={StaticResource Primary}}"
+                                        TextColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}" 
+                                        CornerRadius="25" 
+                                        FontSize="12" 
+                                        Padding="12,6"
+                                        Command="{Binding SearchCommand}"/>
+                            </Grid>
+                        </Frame>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Featured Services Section -->
+				<ScrollView Orientation="Horizontal">
+				<VerticalStackLayout Spacing="15" Padding="20">
+					<Label Text="Featured Services"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+
+					<!-- Services Grid -->
+					<Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*,*,*,*" RowSpacing="15" ColumnSpacing="15">
+
+						<!-- Personal Care -->
+						<Frame Grid.Row="0" Grid.Column="0"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Household Care &amp; Cleaning" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource MutedTeal}, Dark={StaticResource Secondary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                    <Image Source="cleaning.png"
+                                            HeightRequest="30"
+                                            WidthRequest="30"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                </Frame>
+								<Label Text="House Cleaning"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+						
+						
+
+						<!-- Laundry and Ironing -->
+						<Frame Grid.Row="0" Grid.Column="1"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Household Care &amp; Cleaning" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource MutedTeal}, Dark={StaticResource Accent}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                    <Image Source="laundry.png"
+                                            HeightRequest="30"
+                                            WidthRequest="30"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                </Frame>
+								<Label Text="Laundry and Ironing"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Food service -->
+						<Frame Grid.Row="1" Grid.Column="0"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Cooking &amp; Food Assistance" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource MutedTeal}, Dark={StaticResource Tertiary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                   <Image Source="mealprep.png"
+                                       HeightRequest="30"
+                                       WidthRequest="30"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                                </Frame>
+								<Label Text="Cooking/Meal preparation"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Kids -->
+						<Frame Grid.Row="1" Grid.Column="1"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Child &amp; Family Care" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource MutedTeal}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                    <Image Source="pram.png"
+                                            HeightRequest="30"
+                                            WidthRequest="30"
+                                            HorizontalOptions="Center"
+                                            VerticalOptions="Center"/>
+                                </Frame>
+								<Label Text="Childcare"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!--Home carer  -->
+						<Frame Grid.Row="0" Grid.Column="2"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Elderly &amp; Health Support" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="homecare.png"
+        HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="Elderly Care"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Pet care -->
+						<Frame Grid.Row="0" Grid.Column="3"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Pet &amp; Animal Care" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="animal_care.png"
+        HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="Animal Care"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+						
+						<!-- Driver -->
+						<Frame Grid.Row="0" Grid.Column="4"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Domestic &amp; Household Driving" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="driver.png"
+        HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="Household Driving"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+
+                         <!-- Gardening and Outdoor -->
+						<Frame Grid.Row="0" Grid.Column="5"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Garden &amp; Outdoor Maintenance" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="gardening.png"
+        HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="Garden and Outdoor"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- House sitting -->
+						<Frame Grid.Row="1" Grid.Column="3"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Household Care &amp; Cleaning" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="home_sitting.png"
+                                               HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="House Sitting"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+						<!-- Errands and Groceries -->
+						<Frame Grid.Row="1" Grid.Column="2"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Cooking &amp; Food Assistance" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="groceries_shopping.png"
+        HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="Errands and Groceries "
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+						
+						<!-- Deep Cleaning -->
+						<Frame Grid.Row="1" Grid.Column="4"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Household Care &amp; Cleaning" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="deep_cleaning.png"
+        HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="Deep Cleaning"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+
+						<!-- Event cleaning -->
+						<Frame Grid.Row="1" Grid.Column="5"
+                               BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                               CornerRadius="15"
+                               Padding="20,15"
+                               HasShadow="True">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnServiceTapped" CommandParameter="Household Care &amp; Cleaning" />
+                                    </Frame.GestureRecognizers>
+							<VerticalStackLayout Spacing="10" HorizontalOptions="Center">
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                                       CornerRadius="25"
+                                       HeightRequest="50"
+                                       WidthRequest="50"
+                                       Padding="0">
+                                        <Image Source="event.png"
+        HeightRequest="30"
+        WidthRequest="30"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+                                    </Frame>
+								<Label Text="Event Cleaning"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                       HorizontalTextAlignment="Center"/>
+							</VerticalStackLayout>
+						</Frame>
+						
+					</Grid>
+				</VerticalStackLayout>
+				</ScrollView>
+
+                <!-- Role-specific Content Section -->
+                <VerticalStackLayout Spacing="15" Padding="20,0,20,20" IsVisible="{Binding IsCustomer}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" 
+                               Text="Nearby Workers" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" 
+                               VerticalOptions="Center"/>
+                        <Button Grid.Column="1" 
+                                Text="View All" 
+                                CornerRadius="25"
+                                BackgroundColor="{StaticResource DarkTealBlue}" 
+                                TextColor="{AppThemeBinding Light={StaticResource PrimaryDarkText}, Dark={StaticResource Primary}}" 
+                                FontSize="14" 
+                                Command="{Binding ViewAllWorkersCommand}"/>
+                    </Grid>
+                    
+                    <!-- Caregivers List -->
+                    <CollectionView ItemsSource="{Binding NearbyWorkers}" 
+                                   BackgroundColor="{StaticResource Background}" 
+                                   HeightRequest="200">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="15"/>
+                        </CollectionView.ItemsLayout>
+                        
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Worker">
+                                <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}" 
+                                       CornerRadius="25" 
+                                       Padding="15" 
+                                       HasShadow="True" 
+                                       HeightRequest="150"
+                                       WidthRequest="180">
+                                    <VerticalStackLayout Spacing="12">
+                                        <!-- Avatar -->
+                                        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}" 
+                                               CornerRadius="30" 
+                                               HeightRequest="60" 
+                                               WidthRequest="60" 
+                                               Padding="0" 
+                                               HorizontalOptions="Center">
+                                            <Image Source="person.svg"
+                                                   HorizontalOptions="Center" 
+                                                   VerticalOptions="Center"/>
+                                        </Frame>
+                                        
+                                        <!-- Name with Verification Badge -->
+                                        <HorizontalStackLayout HorizontalOptions="Center" Spacing="5">
+                                            <Label VerticalOptions="Center" 
+                                                   HorizontalTextAlignment="Center" 
+                                                   FontSize="16" 
+                                                   FontAttributes="Bold" 
+                                                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}">
+                                                <Label.FormattedText>
+                                                    <FormattedString>
+                                                        <Span Text="{Binding FirstName}" />
+                                                        <Span Text=" " />
+                                                        <Span Text="{Binding LastName}" />
+                                                    </FormattedString>
+                                                </Label.FormattedText>
+                                            </Label>
+                                            
+                                            <!-- Verification Badge -->
+                                            <Image Source="verifycolor.png"
+                                                   IsVisible="{Binding IsVerified}"
+                                                   HeightRequest="18"
+                                                   WidthRequest="18"
+                                                   VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                        
+                                        <!-- Distance -->
+                                        <Label Text="{Binding Location}" 
+                                               FontSize="12" 
+                                               TextColor="#8E8E93" 
+                                               HorizontalOptions="Center"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Worker-specific Content Section -->
+                <VerticalStackLayout Spacing="15" Padding="20,0,20,20" IsVisible="{Binding IsWorker}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" 
+                               Text="Available Jobs" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" 
+                               VerticalOptions="Center"/>
+                        <Button Grid.Column="1" 
+                                Text="View All" 
+                                BackgroundColor="{StaticResource DarkTealBlue}" 
+                                TextColor="White" 
+                                FontSize="14" 
+                                CornerRadius="25"
+                                Command="{Binding ViewJobsCommand}"
+                                Routing.Route=""/>
+                    </Grid>
+                    
+                    <!-- Available Jobs List -->
+                    <CollectionView ItemsSource="{Binding AvailableJobs}" 
+                                   BackgroundColor="Transparent" 
+                                   HeightRequest="200">
+                        <CollectionView.ItemsLayout>
+                            <LinearItemsLayout Orientation="Horizontal" ItemSpacing="15"/>
+                        </CollectionView.ItemsLayout>
+                        
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="models:Job">
+                                <Frame BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundSecondary}, Dark=#1C1C1E}" 
+                                       CornerRadius="25" 
+                                       Padding="15" 
+                                       HasShadow="True" 
+                                       HeightRequest="180"
+                                       WidthRequest="200">
+                                    <VerticalStackLayout Spacing="8">
+                                        <!-- Job Icon -->
+                                        <Frame BackgroundColor="{StaticResource MutedTeal}" 
+                                               CornerRadius="20" 
+                                               HorizontalOptions="Center"
+                                               HeightRequest="40" 
+                                               WidthRequest="40" 
+                                               Padding="0" 
+                                               >
+                                            <Image Source="briefcase.png"                                             
+                                                 
+                                                   HorizontalOptions="Center" 
+                                                   VerticalOptions="Center"/>
+                                        </Frame>
+                                        
+                                        <!-- Job Title -->
+                                        <Label Text="{Binding Title}" 
+                                               FontSize="16" 
+                                               FontAttributes="Bold" 
+                                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                               MaxLines="2"
+                                               LineBreakMode="WordWrap"/>
+                                        
+                                        <!-- Location -->
+                                        <Label Text="{Binding Address}" 
+                                               FontSize="12" 
+                                               TextColor="#8E8E93"/>
+                                        
+                                        <!-- Pay Rate -->
+                                        <Label Text="{Binding ProposedAmount, StringFormat='R{0:F0}/hour'}" 
+                                               FontSize="14" 
+                                               FontAttributes="Bold"
+                                               TextColor="{StaticResource DarkTealBlue}"/>
+                                        
+                                        <!-- Start Time -->
+                                        <Label Text="{Binding StartTime, StringFormat='Starts: {0:MMM dd}'}" 
+                                               FontSize="12" 
+                                               TextColor="#8E8E93"/>
+                                    </VerticalStackLayout>
+                                </Frame>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Recent Activity Preview -->
+                <VerticalStackLayout Spacing="15" Padding="20">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" 
+                               Text="Recent Activity" 
+                               FontSize="20" 
+                               FontAttributes="Bold" 
+                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" 
+                               VerticalOptions="Center"/>
+                        <Button Grid.Column="1" 
+                                Text="View All" 
+                                BackgroundColor="{StaticResource DarkTealBlue}" 
+                                TextColor="White" 
+                                FontSize="14" 
+                                CornerRadius="25"
+                                Command="{Binding ViewAllActivitiesCommand}"/>
+                    </Grid>
+                    
+                    <!-- Activity Items -->
+					<ScrollView>
+                    <VerticalStackLayout Spacing="10">
+                        <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                               CornerRadius="12" 
+                               Padding="15" 
+                               HasShadow="True">
+                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+
+                            </Grid>
+                        </Frame>
+                    </VerticalStackLayout>
+					</ScrollView>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Tutorial Overlay -->
+        <views:TutorialOverlay x:Name="TutorialOverlayControl"/>
+    </Grid>
+</ContentPage>

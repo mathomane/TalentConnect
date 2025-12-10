@@ -1,0 +1,311 @@
+@{
+    ViewData["Title"] = "Contact WeCare";
+}
+
+<!-- Contact Hero -->
+<section class="hero-section" style="padding: 4rem 0 3rem;">
+    <div class="container hero-content text-center">
+   <h1 class="hero-title">Contact WeCare</h1>
+   <p class="hero-subtitle">Ready to experience professional home and care services? Get in touch with us today</p>
+</div>
+</section>
+
+<!-- Contact Information -->
+<section class="py-5">
+ <div class="container">
+      <div class="row g-4">
+  <!-- Contact Form -->
+      <div class="col-lg-8">
+      <div class="card shadow-custom">
+      <div class="card-header bg-primary text-white">
+ <h4 class="mb-0">Get Your Free Quote - All Services</h4>
+   </div>
+     <div class="card-body p-4">
+       @if (ViewBag.SuccessMessage != null)
+  {
+     <div class="alert alert-success alert-dismissible fade show" role="alert">
+     <i class="fas fa-check-circle me-2"></i>
+    @ViewBag.SuccessMessage
+   <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+        }
+        
+ <form method="post">
+   <div class="row g-3">
+      <div class="col-md-6">
+      <label for="name" class="form-label">Full Name *</label>
+      <input type="text" class="form-control" id="name" name="name" required>
+  </div>
+ <div class="col-md-6">
+     <label for="email" class="form-label">Email Address *</label>
+<input type="email" class="form-control" id="email" name="email" required>
+   </div>
+  <div class="col-md-6">
+     <label for="phone" class="form-label">Phone Number</label>
+    <input type="tel" class="form-control" id="phone" name="phone" placeholder="+27 12 345 6789">
+ </div>
+        <div class="col-md-6">
+      <label for="city" class="form-label">City/Area</label>
+     <select class="form-control" id="city" name="city">
+<option value="">Select your city</option>
+       <option value="cape-town">Cape Town</option>
+     <option value="johannesburg">Johannesburg</option>
+     <option value="durban">Durban</option>
+  <option value="pretoria">Pretoria</option>
+      <option value="port-elizabeth">Port Elizabeth</option>
+   <option value="bloemfontein">Bloemfontein</option>
+    <option value="east-london">East London</option>
+    <option value="polokwane">Polokwane</option>
+<option value="nelspruit">Nelspruit</option>
+    <option value="kimberley">Kimberley</option>
+    <option value="mafikeng">Mafikeng</option>
+    <option value="other">Other</option>
+       </select>
+       </div>
+       <div class="col-md-6">
+      <label for="service" class="form-label">Service Type</label>
+     <select class="form-control" id="service" name="service">
+<option value="">Select a service</option>
+       <option value="house-cleaning">House Cleaning (R250+)</option>
+     <option value="childcare">Childcare (R150/hour)</option>
+     <option value="elderly-care">Elderly Care (R180/hour)</option>
+    <option value="cooking">Cooking & Meal Prep (R200+)</option>
+      <option value="laundry">Laundry & Ironing (R120+)</option>
+      <option value="errands">Errands & Shopping (R150/hour)</option>
+    <option value="animal-care">Animal Care (R120+)</option>
+    <option value="household-driving">Household Driving (R25/km)</option>
+    <option value="garden-care">Garden & Outdoor (R300+)</option>
+    <option value="house-sitting">House Sitting (R400/day)</option>
+    <option value="deep-cleaning">Deep Cleaning (R350+)</option>
+    <option value="event-cleaning">Event Cleaning (R500+)</option>
+    <option value="multiple">Multiple Services</option>
+    <option value="other">Other</option>
+       </select>
+       </div>
+      <div class="col-12">
+     <label for="address" class="form-label">Property Address</label>
+     <input type="text" class="form-control" id="address" name="address" placeholder="Enter the address where service is needed (suburb, city)">
+       </div>
+      <div class="col-12">
+   <label for="message" class="form-label">Additional Details</label>
+  <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell us about your specific needs, preferred schedule, property size, language preferences, or any special requirements..."></textarea>
+    </div>
+<div class="col-12">
+  <button type="submit" class="btn btn-primary btn-lg btn-rounded">
+   <i class="fas fa-paper-plane me-2"></i>
+    Send Message
+      </button>
+      </div>
+      </div>
+     </form>
+    </div>
+   </div>
+  </div>
+  
+  <!-- Contact Details -->
+     <div class="col-lg-4">
+  <div class="card shadow-custom mb-4">
+  <div class="card-header">
+       <h5 class="mb-0">Contact Information</h5>
+    </div>
+      <div class="card-body">
+       <div class="contact-item mb-4">
+    <div class="d-flex align-items-start">
+      <i class="fas fa-phone text-primary me-3 mt-1"></i>
+<div>
+        <h6 class="mb-1">Phone</h6>
+   <p class="text-muted-custom mb-0">+27 12 345 6789</p>
+        <small class="text-muted">Mon-Fri: 8AM-5PM SAST<br>Sat: 9AM-2PM SAST</small>
+ </div>
+   </div>
+</div>
+     
+      <div class="contact-item mb-4">
+     <div class="d-flex align-items-start">
+<i class="fas fa-envelope text-primary me-3 mt-1"></i>
+ <div>
+       <h6 class="mb-1">Email</h6>
+       <p class="text-muted-custom mb-0">info@wecare.co.za</p>
+   <small class="text-muted">Response within 4 hours (business days)</small>
+    </div>
+    </div>
+     </div>
+    
+  <div class="contact-item mb-4">
+   <div class="d-flex align-items-start">
+    <i class="fas fa-map-marker-alt text-primary me-3 mt-1"></i>
+    <div>
+   <h6 class="mb-1">Service Areas</h6>
+       <p class="text-muted-custom mb-0">All 9 South African Provinces</p>
+      <small class="text-muted">Cape Town • Joburg • Durban • Pretoria<br>PE • Bloemfontein • East London & more</small>
+   </div>
+    </div>
+       </div>
+      
+   <div class="contact-item mb-4">
+      <div class="d-flex align-items-start">
+      <i class="fas fa-clock text-primary me-3 mt-1"></i>
+ <div>
+       <h6 class="mb-1">Emergency Service</h6>
+       <p class="text-muted-custom mb-0">Available 24/7</p>
+   <small class="text-muted">For urgent care & cleaning needs</small>
+     </div>
+     </div>
+        </div>
+
+    <div class="contact-item">
+    <div class="d-flex align-items-start">
+  <i class="fas fa-shield-alt text-primary me-3 mt-1"></i>
+ <div>
+    <h6 class="mb-1">Safety & Security</h6>
+    <p class="text-muted-custom mb-0">SAPS Cleared Staff</p>
+   <small class="text-muted">All staff have police clearance certificates</small>
+  </div>
+     </div>
+        </div>
+ </div>
+   </div>
+    
+            <!-- Get Our App -->
+   <div class="card shadow-custom">
+      <div class="card-header">
+     <h5 class="mb-0">WeCare SA Mobile App</h5>
+     </div>
+     <div class="card-body text-center">
+    <p class="text-muted-custom mb-3">Book services, track progress, and manage your account across South Africa.</p>
+      <img src="~/assets/appstores.webp" alt="Download WeCare SA app" class="img-fluid mb-3" style="max-height: 120px;">
+      <div class="d-grid gap-2">
+     <a href="#" class="btn btn-outline-primary btn-sm">
+      <i class="fab fa-apple me-2"></i>App Store
+     </a>
+<a href="#" class="btn btn-outline-primary btn-sm">
+   <i class="fab fa-google-play me-2"></i>Google Play Store
+ </a>
+      </div>
+      </div>
+     </div>
+        </div>
+ </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="py-5 bg-light-teal">
+   <div class="container">
+   <div class="text-center mb-5">
+    <h2 class="display-5 text-primary">Frequently Asked Questions</h2>
+       <p class="lead text-muted-custom">Quick answers to common questions about our SA services</p>
+    </div>
+  
+       <div class="row justify-content-center">
+ <div class="col-lg-8">
+      <div class="accordion" id="faqAccordion">
+    <div class="accordion-item border-0 mb-3 shadow-sm">
+     <h2 class="accordion-header" id="faq1">
+     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse1">
+        How do I get a quote for services in South Africa?
+ </button>
+       </h2>
+        <div id="collapse1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+     <div class="accordion-body">
+    Simply fill out our contact form above, call us at +27 12 345 6789, or use our WeCare SA mobile app. 
+  We'll provide a free, detailed quote within 4 hours during business days (8AM-5PM SAST) based on your specific needs and location.
+      </div>
+     </div>
+      </div>
+      
+     <div class="accordion-item border-0 mb-3 shadow-sm">
+      <h2 class="accordion-header" id="faq2">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse2">
+         What areas do you serve in South Africa?
+</button>
+      </h2>
+       <div id="collapse2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+   <div class="accordion-body">
+      We serve all 9 provinces of South Africa including major cities like Cape Town, Johannesburg, Durban, Pretoria, Port Elizabeth, Bloemfontein, East London, Polokwane, Nelspruit, Kimberley, and Mafikeng. 
+       Contact us to confirm service availability in your specific area.
+      </div>
+      </div>
+    </div>
+     
+     <div class="accordion-item border-0 mb-3 shadow-sm">
+<h2 class="accordion-header" id="faq3">
+     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse3">
+    Are your staff members safe and trusted?
+      </button>
+      </h2>
+   <div id="collapse3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+      <div class="accordion-body">
+   Yes! All our staff have SAPS (South African Police Service) clearance certificates and are thoroughly background-checked. 
+     We are fully insured and bonded, and all team members receive ongoing training in safety protocols and customer service.
+        </div>
+   </div>
+   </div>
+      
+  <div class="accordion-item border-0 mb-3 shadow-sm">
+      <h2 class="accordion-header" id="faq4">
+     <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse4">
+     What are your pricing and payment options?
+     </button>
+</h2>
+   <div id="collapse4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+ <div class="accordion-body">
+        Our pricing is competitive and transparent. House cleaning starts from R250, childcare from R150/hour, elderly care from R180/hour. 
+        We accept cash, EFT, SnapScan, Zapper, and all major South African credit cards. Payment is due upon completion of service.
+</div>
+      </div>
+      </div>
+      
+   <div class="accordion-item border-0 mb-3 shadow-sm">
+        <h2 class="accordion-header" id="faq5">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse5">
+ Do you offer services in multiple South African languages?
+     </button>
+      </h2>
+     <div id="collapse5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+     <div class="accordion-body">
+        Yes! Our team speaks English, Afrikaans, Zulu, Xhosa, Sotho, and other South African languages. 
+        We understand the importance of clear communication and cultural sensitivity in providing quality home and care services.
+     </div>
+     </div>
+      </div>
+
+      <div class="accordion-item border-0 mb-3 shadow-sm">
+     <h2 class="accordion-header" id="faq6">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse6">
+ How do you handle load shedding and South African challenges?
+     </button>
+      </h2>
+  <div id="collapse6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+ <div class="accordion-body">
+        We understand South African challenges like load shedding. Our staff are equipped with backup plans, battery-powered equipment where possible, 
+        and flexible scheduling to work around Eskom schedules. We adjust our services to ensure minimal disruption to your routine.
+     </div>
+     </div>
+      </div>
+     </div>
+</div>
+</div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center">
+      <h2 class="display-5 mb-3">Ready to Get Started?</h2>
+       <p class="lead mb-4">
+       Join over 2,500 satisfied South African families who trust WeCare for their home and care needs. 
+   Contact us today for your free consultation and quote.
+       </p>
+    <div class="d-flex justify-content-center gap-3">
+   <a href="tel:+27123456789" class="btn btn-light btn-lg btn-rounded">
+   <i class="fas fa-phone me-2"></i>
+       Call +27 12 345 6789
+     </a>
+     <a href="mailto:info@wecare.co.za" class="btn btn-outline-light btn-lg btn-rounded">
+   <i class="fas fa-envelope me-2"></i>
+        Email Us
+  </a>
+       </div>
+    </div>
+</section>

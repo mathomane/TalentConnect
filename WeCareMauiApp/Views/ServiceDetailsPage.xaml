@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.ServiceDetailsPage"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             x:DataType="vm:ServiceDetailsViewModel"
+             Title="Service Details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <Label Text="{Binding CategoryName}" FontSize="20" FontAttributes="Bold"/>
+            <Label Text="{Binding Description}" FontSize="14" TextColor="{AppThemeBinding Light=#666666, Dark=#AAAAAA}"/>
+
+            <Label Text="Includes:" FontAttributes="Bold" FontSize="16" Margin="0,10,0,0"/>
+            <StackLayout BindableLayout.ItemsSource="{Binding Services}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Label Text="{Binding .}" FontSize="14"/>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </StackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

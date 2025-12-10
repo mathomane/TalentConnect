@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:views="clr-namespace:WeCareMauiApp.Views"
+             x:Class="WeCareMauiApp.Views.TutorialOverlay"
+             x:Name="TutorialOverlayView">
+    
+    <Grid x:Name="OverlayGrid"
+          BackgroundColor="#CC000000"
+          IsVisible="False">
+        
+        <!-- Spotlight Layer (below tutorial bubble) -->
+        <views:SpotlightOverlay x:Name="Spotlight" IsVisible="False"/>
+        
+        <!-- Tutorial Bubble -->
+        <Frame x:Name="TutorialBubble"
+               BackgroundColor="{AppThemeBinding Light=White, Dark=#2D2D2D}"
+               CornerRadius="15"
+               Padding="0"
+               HasShadow="True"
+               MaximumWidthRequest="320"
+               HorizontalOptions="Center"
+               VerticalOptions="Center">
+            
+            <VerticalStackLayout Spacing="0">
+                <!-- Close Button Header -->
+                <Grid BackgroundColor="{StaticResource MutedTeal}"
+                      Padding="15,10"
+                      ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="Tutorial"
+                           FontSize="16"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           VerticalOptions="Center"/>
+                    
+                    <ImageButton Grid.Column="1"
+                                Source="x_lg.svg"
+                                HeightRequest="24"
+                                WidthRequest="24"
+                                BackgroundColor="Transparent"
+                                Clicked="OnCloseClicked"
+                                VerticalOptions="Center"/>
+                </Grid>
+                
+                <!-- Tutorial Content -->
+                <VerticalStackLayout Spacing="15" Padding="20">
+                    <!-- Tutorial Title -->
+                    <Label x:Name="TutorialTitle"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"
+                           HorizontalTextAlignment="Center"/>
+                    
+                    <!-- Tutorial Message -->
+                    <Label x:Name="TutorialMessage"
+                           FontSize="14"
+                           TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap"/>
+                    
+                    <!-- Icon Explanation Frame -->
+                    <Frame x:Name="IconExplanationFrame"
+                           BackgroundColor="{AppThemeBinding Light=#E3F2FD, Dark=#1976D2}"
+                           CornerRadius="12"
+                           Padding="15"
+                           IsVisible="False"
+                           HasShadow="False">
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                            <!-- Icon Preview -->
+                            <Frame Grid.Column="0"
+                                   x:Name="IconPreviewFrame"
+                                   BackgroundColor="White"
+                                   CornerRadius="25"
+                                   HeightRequest="50"
+                                   WidthRequest="50"
+                                   Padding="10"
+                                   HasShadow="True">
+                                <Image x:Name="IconPreview"
+                                       Source="person.svg"
+                                       HorizontalOptions="Center"
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            
+                            <!-- Icon Description -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="5">
+                                <Label x:Name="IconName"
+                                       Text="Icon Name"
+                                       FontSize="14"
+                                       FontAttributes="Bold"
+                                       TextColor="{AppThemeBinding Light=#1976D2, Dark=#FFFFFF}"/>
+                                <Label x:Name="IconDescription"
+                                       Text="What this icon does"
+                                       FontSize="12"
+                                       TextColor="{AppThemeBinding Light=#1565C0, Dark=#E3F2FD}"
+                                       LineBreakMode="WordWrap"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Frame>
+                    
+                    <!-- Interactive Task Instruction -->
+                    <Frame x:Name="InteractiveTaskFrame"
+                           BackgroundColor="{AppThemeBinding Light=#FFF3E0, Dark=#F57C00}"
+                           CornerRadius="10"
+                           Padding="12"
+                           IsVisible="False"
+                           HasShadow="False">
+                        <HorizontalStackLayout Spacing="10">
+                            <Label Text="??"
+                                   FontSize="20"
+                                   VerticalOptions="Center"/>
+                            <Label x:Name="InteractiveTaskText"
+                                   FontSize="13"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light=#E65100, Dark=#FFFFFF}"
+                                   VerticalOptions="Center"
+                                   LineBreakMode="WordWrap"
+                                   HorizontalOptions="Fill"/>
+                        </HorizontalStackLayout>
+                    </Frame>
+                    
+                    <!-- Step Indicator -->
+                    <HorizontalStackLayout x:Name="StepIndicator"
+                                          Spacing="8"
+                                          HorizontalOptions="Center">
+                        <!-- Dots will be added programmatically -->
+                    </HorizontalStackLayout>
+                    
+                    <!-- Navigation Buttons -->
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button x:Name="PreviousButton"
+                                Grid.Column="0"
+                                Text="Previous"
+                                BackgroundColor="Transparent"
+                                TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"
+                                BorderColor="{AppThemeBinding Light=#CCCCCC, Dark=#666666}"
+                                BorderWidth="1"
+                                CornerRadius="20"
+                                IsVisible="False"
+                                Clicked="OnPreviousClicked"/>
+                        
+                        <Button x:Name="NextButton"
+                                Grid.Column="1"
+                                Text="Next"
+                                BackgroundColor="{StaticResource MutedTeal}"
+                                TextColor="White"
+                                CornerRadius="20"
+                                Clicked="OnNextClicked"/>
+                    </Grid>
+                    
+                    <!-- Skip Button -->
+                    <Button x:Name="SkipButton"
+                            Text="Skip Tutorial"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light=#999999, Dark=#888888}"
+                            FontSize="12"
+                            Clicked="OnSkipClicked"/>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Frame>
+    </Grid>
+</ContentView>

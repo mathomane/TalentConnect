@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Note: For Android please see also Platforms\Android\Resources\values\colors.xml -->
+
+    <!-- Light Mode Colors -->
+    <Color x:Key="LightTealAqua">#20B3B0</Color>
+    <Color x:Key="PastelOrangePeach">#EF9B69</Color>
+    <Color x:Key="PastelPurpleLavender">#C89BDC</Color>
+    <Color x:Key="BrightGreen">#70BD48</Color>
+    <Color x:Key="OffWhiteLightGray">#F0F0F0</Color>
+
+    <!-- Dark Mode Colors -->
+    <Color x:Key="DarkTealBlue">#0A4259</Color>
+    <Color x:Key="DeepPurple">#4B175B</Color>
+    <Color x:Key="DarkGreen">#1A5C4A</Color>
+    <Color x:Key="DarkPurpleAccent">#70238C</Color>
+
+    <!-- Additional Supporting Colors -->
+    <Color x:Key="MutedTeal">#20B3B0</Color>
+    <Color x:Key="SoftPeach">#F4C2A1</Color>
+    <Color x:Key="LightLavender">#E5D1F0</Color>
+    <Color x:Key="MintGreen">#A8E6A3</Color>
+    <Color x:Key="DeepTeal">#064B5A</Color>
+    <Color x:Key="RichPurple">#7A3A8A</Color>
+    <Color x:Key="ForestGreen">#2A7A5A</Color>
+    <Color x:Key="DarkSlate">#2A3E4A</Color>
+
+    <!-- Base Colors -->
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+    <Color x:Key="OffBlack">#1A1A1A</Color>
+    
+    <!-- Primary Theme Colors (Light Mode Default) -->
+    <Color x:Key="Primary">#20B3B0</Color>
+    <Color x:Key="PrimaryDark">#147D8A</Color>
+    <Color x:Key="PrimaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Secondary">#EF9B69</Color>
+    <Color x:Key="SecondaryDarkText">#FFFFFF</Color>
+    <Color x:Key="Tertiary">#C89BDC</Color>
+    <Color x:Key="Accent">#70BD48</Color>
+
+    <!-- Surface Colors (Light Mode Default) -->
+    <Color x:Key="Surface">#F0F0F0</Color>
+    <Color x:Key="SurfaceVariant">#FAFAFA</Color>
+    <Color x:Key="SurfaceTint">#20B3B0</Color>
+
+    <!-- Background Colors (Light Mode Default) -->
+    <Color x:Key="Background">#FFFFFF</Color>
+    <Color x:Key="BackgroundSecondary">#F0F0F0</Color>
+
+    <!-- Text Colors (Light Mode Default) -->
+    <Color x:Key="OnPrimary">#FFFFFF</Color>
+    <Color x:Key="OnSecondary">#FFFFFF</Color>
+    <Color x:Key="OnSurface">#1A1A1A</Color>
+    <Color x:Key="OnBackground">#1A1A1A</Color>
+
+    <!-- Gray Scale (Light Mode Default) -->
+    <Color x:Key="Gray100">#F5F5F5</Color>
+    <Color x:Key="Gray200">#E0E0E0</Color>
+    <Color x:Key="Gray300">#BDBDBD</Color>
+    <Color x:Key="Gray400">#9E9E9E</Color>
+    <Color x:Key="Gray500">#757575</Color>
+    <Color x:Key="Gray600">#616161</Color>
+    <Color x:Key="Gray700">#424242</Color>
+    <Color x:Key="Gray800">#303030</Color>
+    <Color x:Key="Gray900">#1A1A1A</Color>
+    <Color x:Key="Gray950">#0A0A0A</Color>
+
+    <!-- Status Colors (Light Mode Default) -->
+    <Color x:Key="Success">#70BD48</Color>
+    <Color x:Key="Warning">#EF9B69</Color>
+    <Color x:Key="Error">#C62828</Color>
+    <Color x:Key="Info">#20B3B0</Color>
+
+    <!-- SolidColorBrush Resources -->
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDark}"/>
+    <SolidColorBrush x:Key="SecondaryBrush" Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="TertiaryBrush" Color="{StaticResource Tertiary}"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}"/>
+    <SolidColorBrush x:Key="WhiteBrush" Color="{StaticResource White}"/>
+    <SolidColorBrush x:Key="BlackBrush" Color="{StaticResource Black}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource Surface}"/>
+    <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource Background}"/>
+
+    <SolidColorBrush x:Key="Gray100Brush" Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush" Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush" Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush" Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush" Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush" Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray700Brush" Color="{StaticResource Gray700}"/>
+    <SolidColorBrush x:Key="Gray800Brush" Color="{StaticResource Gray800}"/>
+    <SolidColorBrush x:Key="Gray900Brush" Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush" Color="{StaticResource Gray950}"/>
+
+    <!-- Gradient Brushes -->
+    <LinearGradientBrush x:Key="PrimaryGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource LightTealAqua}" Offset="0.0" />
+        <GradientStop Color="{StaticResource MutedTeal}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="SecondaryGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource PastelOrangePeach}" Offset="0.0" />
+        <GradientStop Color="{StaticResource SoftPeach}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="TertiaryGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource PastelPurpleLavender}" Offset="0.0" />
+        <GradientStop Color="{StaticResource LightLavender}" Offset="1.0" />
+    </LinearGradientBrush>
+
+    <LinearGradientBrush x:Key="AccentGradientBrush" StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="{StaticResource BrightGreen}" Offset="0.0" />
+        <GradientStop Color="{StaticResource MintGreen}" Offset="1.0" />
+    </LinearGradientBrush>
+
+</ResourceDictionary>

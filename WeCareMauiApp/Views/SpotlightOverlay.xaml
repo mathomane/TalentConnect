@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.SpotlightOverlay"
+             x:Name="SpotlightView">
+    
+    <!-- Dark overlay with transparent spotlight area -->
+    <AbsoluteLayout>
+        <!-- Full screen dark overlay -->
+        <BoxView x:Name="DarkOverlay"
+                 Color="#CC000000"
+                 AbsoluteLayout.LayoutBounds="0,0,1,1"
+                 AbsoluteLayout.LayoutFlags="All"/>
+        
+        <!-- Animated spotlight circle -->
+        <Frame x:Name="SpotlightCircle"
+               BackgroundColor="Transparent"
+               BorderColor="{StaticResource MutedTeal}"
+               CornerRadius="75"
+               HasShadow="False"
+               Padding="0"
+               HeightRequest="150"
+               WidthRequest="150"
+               IsVisible="False">
+            <!-- Pulse animation border -->
+            <Border Stroke="{StaticResource MutedTeal}"
+                    StrokeThickness="3"
+                    BackgroundColor="Transparent">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="75"/>
+                </Border.StrokeShape>
+            </Border>
+        </Frame>
+        
+        <!-- Spotlight arrow pointing to element -->
+        <Image x:Name="SpotlightArrow"
+               Source="arrow_down.svg"
+               HeightRequest="40"
+               WidthRequest="40"
+               IsVisible="False"/>
+    </AbsoluteLayout>
+</ContentView>

@@ -1,0 +1,185 @@
+@model List<WeCareWebApp.Models.ServiceModel>
+@{
+    ViewData["Title"] = "Our Services";
+}
+
+<!-- Page Header -->
+<section class="hero-section" style="padding: 4rem 0 3rem;">
+    <div class="container hero-content text-center">
+        <h1 class="hero-title">Our Cleaning Services</h1>
+        <p class="hero-subtitle">Professional cleaning solutions tailored to your specific needs</p>
+    </div>
+</section>
+
+<!-- Services Grid -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            @foreach (var service in Model)
+        {
+       <div class="col-lg-4 col-md-6">
+      <div class="card service-card h-100">
+     <div class="card-body p-4">
+     <div class="service-icon mb-3">
+       <i class="@service.IconClass"></i>
+           </div>
+      <h5 class="card-title">@service.Name</h5>
+            <p class="card-text text-muted-custom">@service.Description</p>
+         
+ @if (service.Features != null && service.Features.Any())
+          {
+         <ul class="list-unstyled mb-4">
+       @foreach (var feature in service.Features.Take(3))
+      {
+                <li class="mb-1">
+     <i class="fas fa-check text-success me-2"></i>@feature
+       </li>
+        }
+           </ul>
+        }
+     
+         <div class="mt-auto">
+             <a asp-action="Details" asp-route-id="@service.Id" class="btn btn-primary btn-rounded w-100">
+     Learn More
+  <i class="fas fa-arrow-right ms-2"></i>
+    </a>
+                </div>
+              </div>
+         </div>
+</div>
+            }
+   </div>
+    </div>
+</section>
+
+<!-- Service Process Section -->
+<section class="py-5 bg-light-teal">
+    <div class="container">
+   <div class="text-center mb-5">
+         <h2 class="display-5 text-primary">How It Works</h2>
+   <p class="lead text-muted-custom">Simple steps to get your space professionally cleaned</p>
+        </div>
+     
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+           <div class="feature-item">
+     <div class="feature-icon mx-auto">
+             <i class="fas fa-phone"></i>
+   </div>
+       <h5>1. Contact Us</h5>
+         <p class="text-muted-custom">Call or use our app to request a service and get a free quote.</p>
+    </div>
+         </div>
+            
+          <div class="col-lg-3 col-md-6 text-center">
+           <div class="feature-item">
+      <div class="feature-icon mx-auto">
+    <i class="fas fa-calendar-check"></i>
+     </div>
+      <h5>2. Schedule</h5>
+      <p class="text-muted-custom">Choose a convenient time that works with your schedule.</p>
+            </div>
+            </div>
+     
+      <div class="col-lg-3 col-md-6 text-center">
+           <div class="feature-item">
+   <div class="feature-icon mx-auto">
+    <i class="fas fa-broom"></i>
+         </div>
+       <h5>3. We Clean</h5>
+  <p class="text-muted-custom">Our professional team arrives and cleans your space thoroughly.</p>
+        </div>
+     </div>
+            
+  <div class="col-lg-3 col-md-6 text-center">
+       <div class="feature-item">
+              <div class="feature-icon mx-auto">
+     <i class="fas fa-thumbs-up"></i>
+        </div>
+           <h5>4. Enjoy</h5>
+     <p class="text-muted-custom">Relax in your perfectly clean and fresh space.</p>
+      </div>
+            </div>
+      </div>
+ </div>
+</section>
+
+<!-- Service Guarantee Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+        <h2 class="display-5 text-primary mb-4">Our Service Guarantee</h2>
+       <p class="lead text-muted-custom mb-4">
+    We stand behind the quality of our work with a 100% satisfaction guarantee.
+        </p>
+              
+        <div class="row g-3">
+           <div class="col-md-6">
+         <div class="d-flex align-items-start">
+    <i class="fas fa-shield-alt text-success me-3 mt-1"></i>
+     <div>
+                <h6 class="mb-1">Insured & Bonded</h6>
+      <p class="text-muted-custom small mb-0">Your property is protected.</p>
+         </div>
+       </div>
+         </div>
+             
+          <div class="col-md-6">
+   <div class="d-flex align-items-start">
+           <i class="fas fa-redo text-info me-3 mt-1"></i>
+       <div>
+ <h6 class="mb-1">Re-clean Guarantee</h6>
+            <p class="text-muted-custom small mb-0">Not satisfied? We'll re-clean for free.</p>
+              </div>
+             </div>
+              </div>
+   
+          <div class="col-md-6">
+          <div class="d-flex align-items-start">
+       <i class="fas fa-leaf text-warning me-3 mt-1"></i>
+ <div>
+     <h6 class="mb-1">Eco-Friendly</h6>
+             <p class="text-muted-custom small mb-0">Safe for your family and pets.</p>
+    </div>
+      </div>
+ </div>
+  
+          <div class="col-md-6">
+        <div class="d-flex align-items-start">
+         <i class="fas fa-clock text-primary me-3 mt-1"></i>
+    <div>
+        <h6 class="mb-1">On-Time Service</h6>
+    <p class="text-muted-custom small mb-0">We respect your schedule.</p>
+       </div>
+               </div>
+        </div>
+       </div>
+        </div>
+        
+       <div class="col-lg-6">
+      <img src="~/assets/about-women.webp" alt="Professional Cleaners" class="img-fluid rounded shadow-custom">
+            </div>
+    </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center">
+ <h2 class="display-5 mb-3">Ready to Experience Professional Cleaning?</h2>
+        <p class="lead mb-4">
+            Get a free quote today and see why hundreds of customers trust WeCare for their cleaning needs.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+      <a asp-controller="Contact" asp-action="Index" class="btn btn-light btn-lg btn-rounded">
+      <i class="fas fa-phone me-2"></i>
+                Get Free Quote
+            </a>
+            <a href="tel:+1234567890" class="btn btn-outline-light btn-lg btn-rounded">
+ <i class="fas fa-phone me-2"></i>
+    Call Now
+            </a>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.ReviewsPage"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             x:DataType="vm:ReviewsViewModel"
+             Title="{Binding Title}">
+
+    <Grid BackgroundColor="{AppThemeBinding Light=#F2F2F7, Dark=#000000}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="20" Padding="20">
+
+                <!-- Header Section -->
+                <Frame BackgroundColor="{AppThemeBinding Light=#007AFF, Dark=#1C1C1E}" 
+                       CornerRadius="12" 
+                       Padding="20"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="My Reviews" 
+                               FontSize="24" 
+                               FontAttributes="Bold" 
+                               TextColor="White"/>
+                        <Label Text="See what customers are saying about your work" 
+                               FontSize="14" 
+                               TextColor="White" 
+                               Opacity="0.9"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Rating Summary -->
+                <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                       CornerRadius="12" 
+                       Padding="20"
+                       HasShadow="True">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+                        <VerticalStackLayout Grid.Column="0" 
+                                           HorizontalOptions="Center"
+                                           VerticalOptions="Center"
+                                           Spacing="5">
+                            <Label Text="4.8" 
+                                   FontSize="48" 
+                                   FontAttributes="Bold" 
+                                   TextColor="#FFB800"
+                                   HorizontalOptions="Center"/>
+                            <HorizontalStackLayout Spacing="2" HorizontalOptions="Center">
+                                <Label Text="?" FontSize="16"/>
+                                <Label Text="?" FontSize="16"/>
+                                <Label Text="?" FontSize="16"/>
+                                <Label Text="?" FontSize="16"/>
+                                <Label Text="?" FontSize="16" Opacity="0.3"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" 
+                                           VerticalOptions="Center"
+                                           Spacing="8">
+                            <Label Text="Based on 47 reviews" 
+                                   FontSize="14" 
+                                   TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+                            <Label Text="98% Satisfaction Rate" 
+                                   FontSize="16" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Frame>
+
+                <!-- Reviews List -->
+                <Label Text="Recent Reviews" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+
+                <!-- Sample Review Card 1 -->
+                <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                       CornerRadius="12" 
+                       Padding="15"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <Frame Grid.Column="0" 
+                                   BackgroundColor="#E0E0E0" 
+                                   CornerRadius="20" 
+                                   HeightRequest="40" 
+                                   WidthRequest="40" 
+                                   Padding="0">
+                                <Label Text="JD" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold"
+                                       TextColor="#666666"
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="John Doe" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                                <Label Text="2 days ago" 
+                                       FontSize="12" 
+                                       TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+                            </VerticalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="2" 
+                                                 Spacing="2" 
+                                                 VerticalOptions="Center">
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <Label Text="Excellent service! Very professional and caring. Highly recommend." 
+                               FontSize="14" 
+                               TextColor="{AppThemeBinding Light=#333333, Dark=#DDDDDD}"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Sample Review Card 2 -->
+                <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                       CornerRadius="12" 
+                       Padding="15"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="10">
+                            <Frame Grid.Column="0" 
+                                   BackgroundColor="#E0E0E0" 
+                                   CornerRadius="20" 
+                                   HeightRequest="40" 
+                                   WidthRequest="40" 
+                                   Padding="0">
+                                <Label Text="MS" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold"
+                                       TextColor="#666666"
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"/>
+                            </Frame>
+
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Mary Smith" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                                <Label Text="1 week ago" 
+                                       FontSize="12" 
+                                       TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+                            </VerticalStackLayout>
+
+                            <HorizontalStackLayout Grid.Column="2" 
+                                                 Spacing="2" 
+                                                 VerticalOptions="Center">
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14"/>
+                                <Label Text="?" FontSize="14" Opacity="0.3"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <Label Text="Great experience. Very punctual and attentive to details." 
+                               FontSize="14" 
+                               TextColor="{AppThemeBinding Light=#333333, Dark=#DDDDDD}"
+                               LineBreakMode="WordWrap"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Empty space at bottom -->
+                <BoxView HeightRequest="20" Color="Transparent"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Indicator -->
+        <Frame IsVisible="{Binding IsBusy}" 
+               VerticalOptions="Center" 
+               HorizontalOptions="Center"
+               BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}"
+               CornerRadius="10"
+               Padding="20">
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                 Color="#007AFF"/>
+                <Label Text="Loading reviews..." 
+                       VerticalOptions="Center" 
+                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+            </StackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

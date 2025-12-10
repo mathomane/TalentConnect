@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     x:Class="WeCareMauiApp.Views.WorkerDetailPage"
+        xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+   x:DataType="vm:WorkerDetailViewModel"
+  Title="{Binding Title}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource DarkTealBlue}}">
+ <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="20">
+
+    <!-- Header with Back Button -->
+        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15" Margin="0,10,0,0">
+         <Button Grid.Column="0"
+             Text="? Back"
+       FontSize="16"
+    BackgroundColor="Transparent"
+      TextColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark=White}"
+      Command="{Binding BackCommand}"
+ VerticalOptions="Center"/>
+        
+   <Label Grid.Column="1"
+          Text="Worker Profile"
+           FontSize="24"
+   FontAttributes="Bold"
+     TextColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark=White}"
+         VerticalOptions="Center"
+     HorizontalOptions="Center"/>
+       </Grid>
+
+ <!-- Worker Profile Card -->
+             <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}" 
+      StrokeThickness="0"
+      StrokeShape="RoundRectangle 15"
+   Padding="15">
+    <Border.Shadow>
+    <Shadow Brush="Black" Opacity="0.1" Radius="8" Offset="0,2" />
+  </Border.Shadow>
+            
+ <VerticalStackLayout Spacing="10">
+      
+         <!-- Header with Avatar -->
+ <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+          <Border Grid.Column="0" 
+            BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#F57C00}" 
+  StrokeThickness="0"
+  StrokeShape="RoundRectangle 40"
+         HeightRequest="80" 
+               WidthRequest="80" 
+   VerticalOptions="Center"
+  Padding="0">
+     <Image Source="person.svg"
+    HorizontalOptions="Center"
+          HeightRequest="44"
+        WidthRequest="44"/>
+      </Border>
+     
+          <VerticalStackLayout Grid.Column="1" 
+  VerticalOptions="Center" 
+      Spacing="5">
+     <StackLayout Orientation="Horizontal" Spacing="10">
+          <Label FontSize="24" 
+                 FontAttributes="Bold" 
+      TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}">
+       <Label.FormattedText>
+            <FormattedString>
+       <Span Text="{Binding Worker.FirstName}" />
+   <Span Text=" " />
+            <Span Text="{Binding Worker.LastName}" />
+        </FormattedString>
+    </Label.FormattedText>
+        </Label>
+    
+    <!-- Verification Badge -->
+       <Border IsVisible="{Binding Worker.IsVerified}" 
+   BackgroundColor="{AppThemeBinding Light=#4CAF50, Dark=#2E7D32}" 
+          StrokeThickness="0"
+          StrokeShape="RoundRectangle 12"
+              Padding="8,4" 
+           VerticalOptions="Center">
+             <Image Source="patch_check_fill.png" 
+        HeightRequest="16"
+           WidthRequest="16"
+       HorizontalOptions="Center"/>
+      </Border>
+     </StackLayout>
+     
+     <Label Text="{Binding Worker.CreatedAt, StringFormat='Member since {0:MMM yyyy}'}" 
+     FontSize="14" 
+  TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"/>
+       </VerticalStackLayout>
+            </Grid>
+
+        <!-- Bio Section -->
+             <VerticalStackLayout Spacing="10">
+      <Label Text="About" 
+   FontSize="18" 
+       FontAttributes="Bold" 
+           TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+        <Label Text="{Binding Worker.Bio}" 
+             FontSize="16" 
+            TextColor="{AppThemeBinding Light=#555555, Dark=#DDDDDD}" 
+    LineBreakMode="WordWrap"/>
+                     </VerticalStackLayout>
+
+    <!-- Skills Section -->
+     <VerticalStackLayout Spacing="10">
+  <Label Text="Skills and Specializations" 
+                FontSize="18" 
+  FontAttributes="Bold" 
+         TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+          <Label Text="{Binding Worker.Skills}" 
+       FontSize="16" 
+            TextColor="{AppThemeBinding Light=#555555, Dark=#DDDDDD}" 
+      LineBreakMode="WordWrap"/>
+         </VerticalStackLayout>
+
+    <!-- Contact Information -->
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Contact Information" 
+      FontSize="18" 
+             FontAttributes="Bold" 
+ TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+     
+             <!-- Phone -->
+     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+        <Border Grid.Column="0" 
+     BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2E7D32}" 
+       StrokeThickness="0"
+     StrokeShape="RoundRectangle 20"
+       HeightRequest="40" 
+        WidthRequest="40" 
+     VerticalOptions="Center"
+  Padding="8">
+   <Image Source="telephone.svg"
+          HorizontalOptions="Center"/>
+       </Border>
+        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+    <Label Text="Phone Number" 
+        FontSize="12" 
+         TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+       <Label Text="{Binding Worker.PhoneNumber}" 
+       FontSize="16" 
+      TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+      </VerticalStackLayout>
+         </Grid>
+           
+         <!-- Location -->
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+         <Border Grid.Column="0" 
+             BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#F57C00}" 
+         StrokeThickness="0"
+     StrokeShape="RoundRectangle 20"
+  HeightRequest="40" 
+        WidthRequest="40" 
+      VerticalOptions="Center"
+        Padding="8">
+ <Image Source="geo_alt.svg"
+      HorizontalOptions="Center"/>
+          </Border>
+        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+         <Label Text="Service Area" 
+FontSize="12" 
+        TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+             <Label Text="{Binding Worker.Address}" 
+         FontSize="16" 
+      TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+      </VerticalStackLayout>
+           </Grid>
+    </VerticalStackLayout>
+          </VerticalStackLayout>
+   </Border>
+
+    <!-- Work Portfolio Section -->
+    <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}" 
+      StrokeThickness="0"
+          StrokeShape="RoundRectangle 15"
+   Padding="20">
+           <Border.Shadow>
+    <Shadow Brush="Black" Opacity="0.1" Radius="8" Offset="0,2" />
+      </Border.Shadow>
+       
+             <VerticalStackLayout Spacing="15">
+             <Label Text="Work Portfolio" 
+      FontSize="18" 
+ FontAttributes="Bold" 
+    TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+     
+     <Label Text="Portfolio images will be displayed here when available" 
+       FontSize="14" 
+    TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}" 
+          HorizontalOptions="Center" 
+           Margin="0,20"/>
+       </VerticalStackLayout>
+    </Border>
+
+    <!-- Action Buttons -->
+            <VerticalStackLayout Spacing="15">
+  
+         <!-- Contact Button -->
+        <Button Text="Contact Worker" 
+     BackgroundColor="{AppThemeBinding Light={StaticResource MutedTeal}, Dark=#388E3C}" 
+       TextColor="White" 
+      CornerRadius="25" 
+      HeightRequest="50" 
+   FontSize="16" 
+FontAttributes="Bold"
+         Command="{Binding ContactWorkerCommand}"/>
+   
+        <!-- Hire Button -->
+    <Button Text="Hire Worker" 
+  BackgroundColor="{AppThemeBinding Light={StaticResource DeepTeal}, Dark=#1565C0}" 
+        TextColor="White" 
+          CornerRadius="25" 
+                HeightRequest="50" 
+     FontSize="16" 
+      FontAttributes="Bold"
+   Command="{Binding HireWorkerCommand}"/>
+</VerticalStackLayout>
+
+        <!-- Reviews/Ratings Card -->
+             <Border BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}" 
+            StrokeThickness="0"
+      StrokeShape="RoundRectangle 15"
+          Padding="20">
+             <Border.Shadow>
+          <Shadow Brush="Black" Opacity="0.1" Radius="8" Offset="0,2" />
+    </Border.Shadow>
+         
+         <VerticalStackLayout Spacing="15">
+  <Label Text="Reviews and Ratings" 
+ FontSize="18" 
+       FontAttributes="Bold" 
+      TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+ 
+         <!-- Star Rating Display -->
+         <StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Start">
+    <Label Text="?" FontSize="20"/>
+            <Label Text="{Binding Worker.Reviews.Count, StringFormat='{0} reviews'}" 
+         FontSize="16" 
+       TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}" 
+      VerticalOptions="Center"/>
+          </StackLayout>
+         
+              <Label Text="Detailed reviews will be available in a future update" 
+            FontSize="14" 
+            TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}" 
+         HorizontalOptions="Center" 
+ Margin="0,10"/>
+           </VerticalStackLayout>
+            </Border>
+
+       </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Indicator -->
+        <Border IsVisible="{Binding IsBusy}" 
+        VerticalOptions="Center" 
+         HorizontalOptions="Center"
+                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}"
+                StrokeThickness="0"
+    StrokeShape="RoundRectangle 10"
+                Padding="20">
+            <StackLayout Orientation="Horizontal" Spacing="10">
+ <ActivityIndicator IsRunning="{Binding IsBusy}" 
+       Color="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark=#FFB74D}"/>
+                <Label Text="Loading worker details..." 
+     VerticalOptions="Center" 
+            TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+            </StackLayout>
+    </Border>
+    </Grid>
+
+</ContentPage>

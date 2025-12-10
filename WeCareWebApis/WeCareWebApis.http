@@ -1,0 +1,6 @@
+@WeCareWebApis_HostAddress = http://localhost:5118
+
+GET {{WeCareWebApis_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

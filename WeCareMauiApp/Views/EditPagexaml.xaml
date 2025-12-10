@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.EditPagexaml"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             x:DataType="vm:EditViewModel"
+             Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}"
+          RowDefinitions="Auto,*">
+
+        <!-- Header Section -->
+        <Frame Grid.Row="0"
+               Background="{AppThemeBinding Light={StaticResource PrimaryGradientBrush},
+                                          Dark={StaticResource PrimaryGradientBrush}}"
+               CornerRadius="0"
+               Padding="20,50,20,25"
+               HasShadow="True">
+
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Edit Profile"
+                       FontSize="28"
+                       FontAttributes="Bold"
+                       TextColor="White"/>
+
+                <Label Text="Update your personal information"
+                       FontSize="16"
+                       TextColor="White"
+                       Opacity="0.8"/>
+                <!-- Profile Picture Section -->
+                <Frame BackgroundColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}"
+        CornerRadius="50"
+        HeightRequest="100"
+        WidthRequest="100"
+        Padding="0"
+        HasShadow="True">
+                    <Image Source="{Binding ProfileImageSource}"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Aspect="AspectFill"
+                           
+                           >
+                        <Image.Clip>
+                            <EllipseGeometry RadiusX="50" RadiusY="50" Center="50,50"/>
+                        </Image.Clip>
+                        <Image.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding ChangeProfilePictureCommand}"/>
+                        </Image.GestureRecognizers>
+                    </Image>
+                </Frame>
+                <Label Text="Tap to change photo"
+        FontSize="14"
+        TextColor="{AppThemeBinding Light={StaticResource OffWhiteLightGray}, Dark={StaticResource Primary}}"
+        HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+            
+            
+        </Frame>
+
+        <!--  Main Content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20" Padding="20,30">
+
+                <!-- The rest of your layout is unchanged ↓ ↓ ↓ -->
+
+                <Label Text="Basic Information"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"/>
+
+                <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                       CornerRadius="12"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="{StaticResource DarkTealBlue}">
+                    <VerticalStackLayout Spacing="15">
+
+                        <!-- Name Field -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Full Name"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"/>
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}"
+                                    Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                                    StrokeThickness="1"
+                                    Padding="12,8"
+         
+                                    StrokeShape="RoundRectangle 8">
+                                <Entry Text="{Binding UserName}"
+                                       Placeholder="Enter your full name"
+                                       FontSize="16"
+                                       TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Email Field -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Email"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"/>
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}"
+                                    Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                                    StrokeThickness="1"
+                                    Padding="12,8"
+                                    StrokeShape="RoundRectangle 8">
+                                <Entry Text="{Binding UserEmail}"
+                                       Placeholder="Enter your email"
+                                       Keyboard="Email"
+                                       FontSize="16"
+                                       TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Phone Field -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Phone"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"/>
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}"
+                                    Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                                    StrokeThickness="1"
+                                    Padding="12,8"
+                                    StrokeShape="RoundRectangle 8">
+                                <Entry Text="{Binding UserPhone}"
+                                       Placeholder="Enter your phone number"
+                                       Keyboard="Telephone"
+                                       FontSize="16"
+                                       TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Location Field -->
+                        <VerticalStackLayout Spacing="5">
+                            <Label Text="Address"
+                                   FontSize="14"
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"/>
+                            <Border BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}"
+                                    Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                                    StrokeThickness="1"
+                                    Padding="12,8"
+                                    StrokeShape="RoundRectangle 8">
+                                <Entry Text="{Binding UserAddress}"
+                                       Placeholder="Enter your location"
+                                       FontSize="16"
+                                       TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                       BackgroundColor="Transparent"/>
+                            </Border>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- About Me -->
+                <Label Text="About Me"
+                       FontSize="18"
+                       FontAttributes="Bold"
+                       TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"/>
+
+                <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                       CornerRadius="12"
+                       Padding="16"
+                       HasShadow="True"
+                       BorderColor="{StaticResource DarkTealBlue}">
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}"
+                            Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                            StrokeThickness="1"
+                            Padding="12,8"
+                            StrokeShape="RoundRectangle 8">
+                        <Editor Text="{Binding UserBio}"
+                                Placeholder="Tell us about yourself..."
+                                FontSize="16"
+                                TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                BackgroundColor="Transparent"
+                                HeightRequest="120"
+                                AutoSize="TextChanges"/>
+                    </Border>
+                </Frame>
+
+                <!-- Skills -->
+                <VerticalStackLayout Spacing="15"
+                                     IsVisible="{Binding IsWorker}">
+                    <Label Text="Skills and Specializations"
+                           FontSize="18"
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"/>
+
+                    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                           CornerRadius="12"
+                           Padding="16"
+                           BorderColor="{StaticResource DarkTealBlue}"
+                           HasShadow="True">
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}"
+                                Stroke="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray600}}"
+                                StrokeThickness="1"
+                                Padding="12,8"
+                                StrokeShape="RoundRectangle 8">
+                            <Entry Text="{Binding UserSkills}"
+                                   Placeholder="e.g. Personal Care, Medical Assistance, Companionship"
+                                   FontSize="16"
+                                   TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                   BackgroundColor="Transparent"/>
+                        </Border>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,20,0,30">
+                    <Button Grid.Column="0"
+                            Text="Save Changes"
+                            Background="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark={StaticResource Primary}}"
+                            TextColor="White"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            Command="{Binding SaveProfileCommand}"/>
+
+                    <Button Grid.Column="1"
+                            Text="Cancel"
+                            BackgroundColor="Transparent"
+                            TextColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark={StaticResource Primary}}"
+                            BorderColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark={StaticResource Primary}}"
+                            BorderWidth="2"
+                            CornerRadius="25"
+                            HeightRequest="50"
+                            FontSize="16"
+                            FontAttributes="Bold"
+                            Command="{Binding CancelCommand}"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Indicator -->
+        <Grid IsVisible="{Binding IsBusy}"
+              BackgroundColor="#80000000"
+              ZIndex="1">
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               Color="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                               WidthRequest="50"
+                               HeightRequest="50"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+        </Grid>
+
+    </Grid>
+</ContentPage>

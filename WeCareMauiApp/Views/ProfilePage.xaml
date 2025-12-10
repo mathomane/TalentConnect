@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+         xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+   x:Class="WeCareMauiApp.Views.ProfilePage"
+xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+   xmlns:views="clr-namespace:WeCareMauiApp.Views"
+          xmlns:models="clr-namespace:WeCare.CoreLib.Models;assembly=WeCare.CoreLib"
+			 Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="0" Padding="0">
+
+                <!-- ⭐ Gradient Header -->
+                <Frame Background="{AppThemeBinding Light={StaticResource PrimaryGradientBrush},
+                                               Dark={StaticResource PrimaryGradientBrush}}"
+                   CornerRadius="0"
+                   Padding="20,30,20,30"
+                   HasShadow="True">
+
+                    <VerticalStackLayout Spacing="20">
+
+                        <!-- Header with Settings Button -->
+                        <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,10">
+                            <Label Grid.Column="0"
+                               Text="Profile"
+                               FontSize="24"
+                               FontAttributes="Bold"
+                               TextColor="White"
+                               VerticalOptions="Center"/>
+
+                            <!-- Settings Button -->
+							<Button Grid.Column="1"
+									ImageSource="gear.png"
+								
+									BackgroundColor="Transparent"
+									
+									WidthRequest="50"
+									HeightRequest="50"
+									CornerRadius="25"
+									Command="{Binding SettingsCommand}"
+									ToolTipProperties.Text="Settings"/>
+						</Grid>
+
+						<!-- Profile Picture and Basic Info Side by Side -->
+						<Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+							<!-- Profile Picture with Upload Button -->
+							<Grid Grid.Column="0" VerticalOptions="Start">
+								<Frame 
+									BackgroundColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}"
+									CornerRadius="50"
+									HeightRequest="100"
+									WidthRequest="100"
+									Padding="0"
+									HasShadow="True"
+									VerticalOptions="Start">
+									<Image Source="{Binding ProfileImageSource}"
+										HorizontalOptions="Center"
+										VerticalOptions="Center"
+										Aspect="AspectFill"
+										BackgroundColor="Transparent">
+									   <Image.Clip>
+									<EllipseGeometry RadiusX="50" RadiusY="50" Center="50,50"/>
+										</Image.Clip>
+									</Image>
+								</Frame>
+								
+								<!-- Plus Button Overlay -->
+								<Frame BackgroundColor="{AppThemeBinding Light={StaticResource MutedTeal}, Dark={StaticResource Primary}}"
+									   CornerRadius="15"
+									   Padding="5"
+									   HeightRequest="30"
+									   WidthRequest="30"
+									   HorizontalOptions="End"
+									   VerticalOptions="End"
+									   Margin="0,0,5,5"
+									   HasShadow="True">
+									<Frame.GestureRecognizers>
+										<TapGestureRecognizer Command="{Binding UploadProfilePictureCommand}"/>
+									</Frame.GestureRecognizers>
+                                    <Image Source="plus_circle.png"/>
+                                </Frame>
+							</Grid>
+
+							<!-- Info Column -->
+							<VerticalStackLayout Grid.Column="1" Spacing="10" VerticalOptions="Center">
+								<!-- Name and Verification -->
+								<StackLayout Orientation="Horizontal" Spacing="2">
+									<Image Source="person.svg"  VerticalOptions="Center"/>
+                                    <Label Text="{Binding UserName}"
+									FontSize="20"
+									FontAttributes="Bold"
+									TextColor="White"
+									BackgroundColor="Transparent"
+            
+									VerticalOptions="Center"
+									WidthRequest="160"/>
+
+                                    <!-- Verification Badge -->
+									<Image Source="verifycolor.png" 
+										IsVisible="{Binding IsVerified}"
+										VerticalOptions="Center"
+										HeightRequest="30" 
+										WidthRequest="30"/>
+									
+								</StackLayout>
+
+								<!-- Location -->
+								<HorizontalStackLayout Spacing="5">
+									<Image Source="geo_alt.png"  VerticalOptions="Center"/>
+									<Label Text="{Binding UserAddress}"
+           FontSize="14"
+              TextColor="White"
+    BackgroundColor="Transparent"
+         
+         />
+								</HorizontalStackLayout>
+
+								<!-- Email -->
+								<HorizontalStackLayout Spacing="5">
+									<Image Source="envelope.svg" VerticalOptions="Center"/>
+									<Label Text="{Binding UserEmail}"
+        FontSize="14"
+   TextColor="White"
+       BackgroundColor="Transparent"
+      
+    />
+								</HorizontalStackLayout>
+
+								<!-- Phone -->
+								<HorizontalStackLayout Spacing="5">
+									<Image Source="phone.png" VerticalOptions="Center"/>
+									<Label Text="{Binding UserPhone}"
+      FontSize="14"
+        TextColor="White"
+ BackgroundColor="Transparent"
+             
+       />
+								</HorizontalStackLayout>
+							</VerticalStackLayout>
+						</Grid>
+
+						<!-- Stats Row -->
+						<Grid ColumnDefinitions="*,*,*" ColumnSpacing="20">
+
+							<!-- Rating -->
+							<VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="5">
+								<HorizontalStackLayout Spacing="5" HorizontalOptions="Center">
+									<Label Text="{Binding Rating, StringFormat='{0:F1}'}"
+      FontSize="20"
+  FontAttributes="Bold"
+      TextColor="White"/>
+									<Label Text="⭐"
+              WidthRequest="22"
+  HeightRequest="25"/>
+								</HorizontalStackLayout>
+								<Label Text="Rating"
+                FontSize="14"
+ TextColor="White"
+     Opacity="0.8"/>
+							</VerticalStackLayout>
+
+							<!-- Services -->
+							<VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="5">
+								<Label Text="{Binding TotalServices}"
+  HorizontalOptions="Center"
+FontSize="20"
+           FontAttributes="Bold"
+       TextColor="White"/>
+								<Label Text="Services"
+       FontSize="14"
+      TextColor="White"
+     Opacity="0.8"/>
+							</VerticalStackLayout>
+
+							<!-- Years -->
+							<VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" Spacing="5">
+								<Label Text="3"
+          HorizontalOptions="Center"
+      FontSize="20"
+       FontAttributes="Bold"
+    TextColor="White"/>
+								<Label Text="Years"
+ FontSize="14"
+             TextColor="White"
+    />
+							</VerticalStackLayout>
+						</Grid>
+
+						<!-- Action Buttons Row -->
+						<Grid ColumnDefinitions="*,*" ColumnSpacing="15" IsVisible="{Binding IsNotEditing}">
+							<Button Grid.Column="0"
+         Text="Edit Profile"
+          BackgroundColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}"
+          TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+                  CornerRadius="20"
+   FontSize="14"
+      FontAttributes="Bold"
+   Command="{Binding EditProfileCommand}"/>
+
+							<Button Grid.Column="1"
+        Text="Share Profile"
+    BackgroundColor="Transparent"
+  TextColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}"
+ BorderColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}"
+           BorderWidth="1"
+      CornerRadius="20"
+        FontSize="14"
+         FontAttributes="Bold"
+      Command="{Binding ShareProfileCommand}"/>
+						</Grid>
+
+						<!-- Edit Mode Action Buttons -->
+						<Grid ColumnDefinitions="*,*" ColumnSpacing="15" IsVisible="{Binding IsEditing}">
+							<Button Grid.Column="0"
+        Text="Save Changes"
+                 BackgroundColor="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource Accent}}"
+       TextColor="White"
+  CornerRadius="20"
+      FontSize="14"
+              FontAttributes="Bold"
+            Command="{Binding SaveProfileCommand}"/>
+
+							<Button Grid.Column="1"
+           Text="Cancel"
+          BackgroundColor="Transparent"
+    TextColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}"
+   BorderColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}"
+        BorderWidth="1"
+     CornerRadius="20"
+             FontSize="14"
+    FontAttributes="Bold"
+        Command="{Binding CancelEditCommand}"/>
+						</Grid>
+					</VerticalStackLayout>
+				</Frame>
+
+				<!-- Bio/About Section -->
+				<VerticalStackLayout Spacing="1" Padding="20,20,20,0">
+					<Label Text="About Me"
+              FontSize="18"
+ FontAttributes="Bold"
+   TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+         Margin="0,0,0,15"/>
+
+					<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+        CornerRadius="12"
+Padding="16"
+           HasShadow="True">
+						<Editor Text="{Binding UserBio}"
+     FontSize="14"
+  TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurface}}"
+        BackgroundColor="Transparent"
+        IsReadOnly="{Binding IsNotEditing}"
+  HeightRequest="80"
+        
+     />
+					</Frame>
+				</VerticalStackLayout>
+
+				<VerticalStackLayout Spacing="1" Padding="20,20,20,0">
+					<!-- Reviews/Ratings Card -->
+					<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+						   CornerRadius="15"
+						   HasShadow="True"
+						   Padding="20">
+
+						<VerticalStackLayout Spacing="15">
+							<Grid ColumnDefinitions="*,Auto">
+								<Label Grid.Column="0"
+									   Text="Reviews and Ratings"
+									   FontSize="18"
+									   FontAttributes="Bold"
+									   TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+								   
+								<Button Grid.Column="1"
+										Text="Refresh"
+										BackgroundColor="Transparent"
+										TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}"
+										FontSize="12"
+										Command="{Binding RefreshDataCommand}"/>
+							</Grid>
+
+							<!-- Star Rating Display -->
+							<StackLayout Orientation="Horizontal" Spacing="5" HorizontalOptions="Start">
+								<Label Text="⭐" FontSize="20"/>
+								<Label Text="{Binding Rating, StringFormat='{0:F1}'}"
+									   FontSize="16"
+									 TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"
+									   VerticalOptions="Center"/>
+								<Label Text="{Binding UserReviews.Count, StringFormat='({0} reviews)'}"
+									   FontSize="14"
+									   TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"
+									   VerticalOptions="Center"/>
+							</StackLayout>
+
+							<!-- Reviews List -->
+							<CollectionView ItemsSource="{Binding UserReviews}"
+											SelectionMode="None"
+											HeightRequest="300"
+											IsVisible="{Binding HasReviews}">
+								<CollectionView.ItemTemplate>
+									<DataTemplate>
+										<Frame BackgroundColor="{AppThemeBinding Light=#F8F8F8, Dark=#2A2A2A}"
+											   CornerRadius="10"
+											   Padding="15"
+											   Margin="0,5"
+											   HasShadow="False">
+											<VerticalStackLayout Spacing="12">
+												<!-- Rating Stars -->
+												<StackLayout Orientation="Horizontal" Spacing="2">
+													<Label FontSize="14">
+														<Label.FormattedText>
+															<FormattedString>
+																<Span Text="⭐⭐⭐⭐⭐" FontSize="14" />
+															</FormattedString>
+														</Label.FormattedText>
+													</Label>
+													<Label Text="{Binding CreatedAt, StringFormat='{0:MMM dd, yyyy}'}"
+														   FontSize="12"
+														   TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"
+														   VerticalOptions="Center"
+														   Margin="10,0,0,0"/>
+												</StackLayout>
+												
+												<!-- Review Comments -->
+												<CollectionView ItemsSource="{Binding Comments}"
+																SelectionMode="None"
+																BackgroundColor="Transparent">
+													<CollectionView.ItemTemplate>
+														<DataTemplate>
+															<VerticalStackLayout Spacing="5" Margin="0,5">
+																<Label Text="{Binding CommentText}"
+																	   FontSize="14"
+																	   TextColor="{AppThemeBinding Light=#333333, Dark=#CCCCCC}"
+																	   LineBreakMode="WordWrap"/>
+																<Label Text="{Binding CreatedAt, StringFormat='Commented on {0:MMM dd, yyyy}'}"
+																	   FontSize="10"
+																	   TextColor="{AppThemeBinding Light=#999999, Dark=#888888}"/>
+															</VerticalStackLayout>
+														</DataTemplate>
+													</CollectionView.ItemTemplate>
+													
+													<CollectionView.EmptyView>
+														<Label Text="No comments for this review"
+															   FontSize="12"
+															   TextColor="{AppThemeBinding Light=#AAAAAA, Dark=#666666}"
+															   HorizontalOptions="Center"/>
+													</CollectionView.EmptyView>
+												
+												</CollectionView>
+											</VerticalStackLayout>
+										</Frame>
+									</DataTemplate>
+								</CollectionView.ItemTemplate>
+								
+								<CollectionView.EmptyView>
+									<StackLayout Padding="20" HorizontalOptions="Center">
+										<Image Source="clipboard2.png"
+											   
+											   HorizontalOptions="Center"
+											   />
+										<Label Text="No reviews yet"
+											   FontSize="14"
+											TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"
+											   HorizontalOptions="Center"/>
+									</StackLayout>
+								</CollectionView.EmptyView>
+							</CollectionView>
+
+							<Label Text="Start providing great service to get your first reviews!"
+								   FontSize="14"
+								   TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"
+								   HorizontalOptions="Center"
+								   Margin="0,10"
+								   IsVisible="{Binding HasReviews, Converter={StaticResource InverseBoolConverter}}"/>
+						</VerticalStackLayout>
+					</Frame>
+				</VerticalStackLayout>
+
+				
+
+				<!-- Skills Section (Workers only) -->
+				<VerticalStackLayout Spacing="1" Padding="20,20,20,0" IsVisible="{Binding IsWorker}">
+					<Label Text="Skills and Specializations"
+						   FontSize="18"
+						   FontAttributes="Bold"
+						   TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+						   Margin="0,0,0,15"/>
+
+					<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+						   CornerRadius="12"
+						   Padding="16"
+						   HasShadow="True">
+						<Label Text="{Binding UserSkills}"
+							   FontSize="14"
+							   TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurface}}"
+							   BackgroundColor="Transparent"/>
+					</Frame>
+				</VerticalStackLayout>
+
+				<!-- Portfolio Section (Workers only) -->
+				<VerticalStackLayout Spacing="1" Padding="20,20,20,0" IsVisible="{Binding IsWorker}">
+					<Grid ColumnDefinitions="*,Auto" Margin="0,0,0,15">
+						<Label Grid.Column="0"
+							   Text="Work Portfolio"
+							   FontSize="18"
+							   FontAttributes="Bold"
+							   TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+							   VerticalOptions="Center"/>
+						
+						<Button Grid.Column="1"
+								Text="+ Add Photo"
+								BackgroundColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark={StaticResource Primary}}"
+								TextColor="White"
+								CornerRadius="25"
+								FontSize="12"
+								Padding="12,6"
+								Command="{Binding UploadPortfolioImageCommand}"/>
+					</Grid>
+
+					<Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+						   CornerRadius="12"
+						   Padding="16"
+						   HasShadow="True">
+						
+						<!-- Portfolio Images Grid -->
+						<CollectionView ItemsSource="{Binding PortfolioImages}"
+										SelectionMode="None"
+                                        HeightRequest="150">
+							<CollectionView.ItemsLayout>
+								<GridItemsLayout Orientation="Vertical"
+												Span="3"
+												HorizontalItemSpacing="10"
+												VerticalItemSpacing="10"/>
+							</CollectionView.ItemsLayout>
+							
+							<CollectionView.ItemTemplate>
+								<DataTemplate>
+									<Frame CornerRadius="10"
+										   Padding="0"
+										   HasShadow="True"
+										   HeightRequest="100"
+										   WidthRequest="100">
+										<Grid>
+											<Image Source="{Binding ImageSource}"
+												   Aspect="AspectFill"
+												   HeightRequest="100"
+												 WidthRequest="100"/>
+											
+											<!-- Delete Button Overlay -->
+											<Frame BackgroundColor="#80000000"
+												   CornerRadius="15"
+												   Padding="5"
+												   HeightRequest="30"
+												   WidthRequest="30"
+												 HorizontalOptions="End"
+												VerticalOptions="Start"
+												   Margin="5"
+												   HasShadow="False">
+												<Frame.GestureRecognizers>
+													<TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ProfileViewModel}}, Path=DeletePortfolioImageCommand}"
+																		 CommandParameter="{Binding Identifier}"/>
+												</Frame.GestureRecognizers>
+												<Label Text="✕"
+													   TextColor="{StaticResource Error}"
+													   FontSize="16"
+													   FontAttributes="Bold"
+													   HorizontalOptions="Center"
+													   VerticalOptions="Center"/>
+											</Frame>
+										</Grid>
+									</Frame>
+								</DataTemplate>
+							</CollectionView.ItemTemplate>
+							
+							<CollectionView.EmptyView>
+								<StackLayout Padding="20"
+											HorizontalOptions="Center"
+											VerticalOptions="Center">
+									<Label Text="📷"
+										   FontSize="40"
+										   HorizontalOptions="Center"
+										   TextColor="{AppThemeBinding Light=#CCCCCC, Dark=#666666}"/>
+									<Label Text="No portfolio images yet"
+										   FontSize="14"
+										   TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"
+										   HorizontalOptions="Center"
+										   Margin="0,10,0,5"/>
+									<Label Text="Tap 'Add Photo' to showcase your work"
+										   FontSize="12"
+										   TextColor="{AppThemeBinding Light=#AAAAAA, Dark=#888888}"
+										 HorizontalOptions="Center"
+										 HorizontalTextAlignment="Center"/>
+								</StackLayout>
+							</CollectionView.EmptyView>
+						</CollectionView>
+					</Frame>
+				</VerticalStackLayout>
+
+				<!-- Logout Button -->
+				<VerticalStackLayout Padding="20,10,20,50" Spacing="10">
+					<!-- Replay Tutorial Button -->
+					<Button Text="Replay Tutorial"
+							BackgroundColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark={StaticResource Primary}}"
+							TextColor="White"
+							CornerRadius="25"
+							HeightRequest="40"
+							FontSize="14"
+							FontAttributes="Bold"
+							Clicked="OnReplayTutorialClicked"/>
+					
+					<Button Text="Logout"
+							BackgroundColor="{AppThemeBinding Light={StaticResource Error}, Dark={StaticResource Error}}"
+							TextColor="White"
+							CornerRadius="25"
+							HeightRequest="40"
+							FontSize="16"
+							FontAttributes="Bold"
+							Command="{Binding LogoutCommand}"/>
+				</VerticalStackLayout>
+			</VerticalStackLayout>
+		</ScrollView>
+
+        <!-- Tutorial Overlay -->
+        <views:TutorialOverlay x:Name="TutorialOverlayControl"/>
+  </Grid>
+</ContentPage>
+

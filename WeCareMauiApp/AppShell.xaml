@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="WeCareMauiApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:WeCareMauiApp.Views"
+    Title="WeCare"
+    Shell.FlyoutBehavior="Disabled"   
+    Shell.NavBarHasShadow="True"
+    Shell.TabBarIsVisible="True"> 
+
+    <!-- Design-based Shell Colors -->
+    <Shell.Resources>
+        <ResourceDictionary>
+            <Color x:Key="PrimaryBlue">#007AFF</Color>
+            <Color x:Key="SecondaryBlue">#5AC8FA</Color>
+            <Color x:Key="AccentColor">#FF9500</Color>
+            <Color x:Key="BackgroundLight">#F2F2F7</Color>
+            <Color x:Key="BackgroundDark">#000000</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+            <Color x:Key="TextPrimary">#000000</Color>
+            <Color x:Key="TextSecondary">#8E8E93</Color>
+            
+            <Style TargetType="Shell" ApplyToDerivedTypes="True">
+                <Setter Property="Shell.BackgroundColor" Value="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}" />
+                <Setter Property="Shell.ForegroundColor" Value="{AppThemeBinding Light={StaticResource TextPrimary}, Dark=White}" />
+                <Setter Property="Shell.TitleColor" Value="{AppThemeBinding Light={StaticResource TextPrimary}, Dark=White}" />
+                <Setter Property="Shell.DisabledColor" Value="{StaticResource TextSecondary}" />
+                <Setter Property="Shell.UnselectedColor" Value="{StaticResource TextSecondary}" />
+                <Setter Property="Shell.TabBarBackgroundColor" Value="{AppThemeBinding Light={StaticResource CardBackground}, Dark=#1C1C1E}" />
+                <Setter Property="Shell.TabBarTitleColor" Value="{AppThemeBinding Light={StaticResource TextSecondary}, Dark=#8E8E93}" />
+                <Setter Property="Shell.TabBarUnselectedColor" Value="{AppThemeBinding Light={StaticResource TextSecondary}, Dark=#8E8E93}" />
+                <Setter Property="Shell.TabBarForegroundColor" Value="{AppThemeBinding Light={StaticResource PrimaryBlue}, Dark={StaticResource SecondaryBlue}}" />
+            </Style>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <!-- Flyout Header -->
+    <Shell.FlyoutHeader>
+        <Grid BackgroundColor="#007AFF" Padding="20,50,20,20">
+            <Label Text="We Care"
+                   TextColor="{StaticResource DarkTealBlue}"
+                   FontSize="28"
+                   FontAttributes="Bold"/>
+        </Grid>
+    </Shell.FlyoutHeader>
+
+    <!-- Role Selection (Entry Point) -->
+    <ShellContent
+        x:Name="RoleSelectionShell"
+        Title="Choose Role"
+        ContentTemplate="{DataTemplate views:RoleSelectionPage}"
+        Route="RoleSelection"
+        Shell.FlyoutItemIsVisible="True"
+        Shell.TabBarIsVisible="False"
+        Shell.NavBarIsVisible="False" />
+
+    <!-- Main Navigation - Hidden from Flyout, Visible in TabBar -->
+    <TabBar Shell.FlyoutItemIsVisible="False">
+        <ShellContent
+            Title="Home"
+            Icon="house_door.png"
+            ContentTemplate="{DataTemplate views:HomePage}"
+            Route="Home" />
+            
+        <ShellContent
+            x:Name="ActivityTab"
+            Title="Activity"
+            Icon="clipboard2.png"
+            ContentTemplate="{DataTemplate views:ActivityPage}"
+            Route="Activity" />
+            
+        <ShellContent
+            x:Name="PostJobTab"
+            Title="Post Job"
+            Icon="plus_circle.png"
+            ContentTemplate="{DataTemplate views:PostJobPage}"
+            Route="PostJob"
+            IsVisible="False" />
+        
+        <!-- Worker sees Available Jobs -->
+        <ShellContent
+            x:Name="WorkerAvailableJobsItem"
+            Title="Available Jobs"
+            Icon="briefcase.svg"
+            ContentTemplate="{DataTemplate views:AvailableJobsPage}"
+            Route="AvailableJobs"
+            IsVisible="False" />
+            
+        <ShellContent
+            Title="Notifications"
+            Icon="bell.png"
+            ContentTemplate="{DataTemplate views:NotificationsPage}"
+            Route="Notifications" />
+            
+        <ShellContent
+            Title="Profile"
+            Icon="person.png"
+            ContentTemplate="{DataTemplate views:ProfilePage}"
+            Route="Profile" />
+    </TabBar>
+
+</Shell>

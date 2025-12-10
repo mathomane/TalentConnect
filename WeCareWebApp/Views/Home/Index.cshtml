@@ -1,0 +1,456 @@
+﻿@{
+   ViewData["Title"] = "Professional Home and Care Services";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container hero-content">
+        <div class="row align-items-center">
+   <div class="col-lg-6">
+    <h1 class="hero-title fade-in-up">
+   Comprehensive Home and Care Services You Can Trust
+   </h1>
+     <p class="hero-subtitle fade-in-up">
+      WeCare provides exceptional household services across the country, from cleaning and caregiving to errands and maintenance. 
+       Our experienced team is here to help with all your home and family care needs in Cape Town, Johannesburg, Durban and beyond.
+     </p>
+  <div class="d-flex flex-wrap gap-3 fade-in-up">
+       <a asp-controller="Services" asp-action="Index" class="btn btn-light btn-lg btn-rounded">
+        <i class="fas fa-heart me-2"></i>
+   View Our Services
+   </a>
+  <a asp-controller="Contact" asp-action="Index" class="btn btn-outline-light btn-lg btn-rounded">
+    <i class="fas fa-phone me-2"></i>
+  Get Free Quote
+        </a>
+      </div>
+       </div>
+     <div class="col-lg-6 text-center">
+        <img src="~/assets/home/hero.webp" alt="Professional Home Services" class="img-fluid rounded bounce-in floating"
+    style="max-height: 400px;">
+    </div>
+      </div>
+    </div>
+</section>
+
+<!-- Featured Services Section -->
+<section class="py-5 bg-light-teal">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-4 gradient-text mb-3">Featured Services</h2>
+     <p class="lead text-muted-custom">Comprehensive home and care solutions tailored to your lifestyle</p>
+        </div>
+
+   <div class="row g-4">
+   <!-- House Cleaning -->
+   <div class="col-lg-4 col-md-6">
+  <div class="card service-card h-100 text-center fade-in-up">
+ <div class="card-body p-4">
+        <div class="service-icon">
+        <i class="fas fa-home"></i>
+</div>
+        <h5 class="card-title">House Cleaning</h5>
+   <p class="card-text text-muted-custom">
+  Professional house cleaning services to keep your home spotless and organized.
+       </p>
+       <ul class="list-unstyled text-start">
+         <li><i class="fas fa-check text-success me-2"></i>Deep cleaning from R350</li>
+        <li><i class="fas fa-check text-success me-2"></i>Regular maintenance from R250</li>
+   <li><i class="fas fa-check text-success me-2"></i>Eco-friendly products</li>
+   </ul>
+    </div>
+      </div>
+    </div>
+
+   <!-- Childcare -->
+   <div class="col-lg-4 col-md-6">
+      <div class="card service-card h-100 text-center fade-in-up">
+     <div class="card-body p-4">
+<div class="service-icon">
+   <i class="fas fa-child"></i>
+       </div>
+    <h5 class="card-title">Childcare</h5>
+         <p class="card-text text-muted-custom">
+  Reliable and nurturing childcare services for busy parents.
+          </p>
+   <ul class="list-unstyled text-start">
+     <li><i class="fas fa-check text-success me-2"></i>Experienced caregivers from R150/hour</li>
+  <li><i class="fas fa-check text-success me-2"></i>Age-appropriate activities</li>
+ <li><i class="fas fa-check text-success me-2"></i>Homework assistance in English & Afrikaans</li>
+             </ul>
+    </div>
+         </div>
+     </div>
+
+       <!-- Elderly Care -->
+   <div class="col-lg-4 col-md-6">
+           <div class="card service-card h-100 text-center fade-in-up">
+ <div class="card-body p-4">
+   <div class="service-icon">
+    <i class="fas fa-heart"></i>
+</div>
+          <h5 class="card-title">Elderly Care</h5>
+      <p class="card-text text-muted-custom">
+        Compassionate care services for seniors to maintain independence and dignity.
+           </p>
+   <ul class="list-unstyled text-start">
+    <li><i class="fas fa-check text-success me-2"></i>Personal care assistance from R180/hour</li>
+       <li><i class="fas fa-check text-success me-2"></i>Companionship in all local languages</li>
+<li><i class="fas fa-check text-success me-2"></i>Medication management</li>
+      </ul>
+   </div>
+    </div>
+  </div>
+
+    <!-- Cooking & Meal Preparation -->
+  <div class="col-lg-4 col-md-6">
+    <div class="card service-card h-100 text-center fade-in-up">
+         <div class="card-body p-4">
+       <div class="service-icon">
+    <i class="fas fa-utensils"></i>
+ </div>
+    <h5 class="card-title">Cooking & Meal Preparation</h5>
+  <p class="card-text text-muted-custom">
+Nutritious meal preparation services featuring traditional local and international cuisine.
+  </p>
+ <ul class="list-unstyled text-start">
+      <li><i class="fas fa-check text-success me-2"></i>Traditional dishes from R200</li>
+     <li><i class="fas fa-check text-success me-2"></i>Fresh local ingredients</li>
+       <li><i class="fas fa-check text-success me-2"></i>Halaal & kosher options available</li>
+      </ul>
+ </div>
+   </div>
+  </div>
+
+     <!-- Laundry & Ironing -->
+       <div class="col-lg-4 col-md-6">
+        <div class="card service-card h-100 text-center fade-in-up">
+  <div class="card-body p-4">
+  <div class="service-icon">
+     <i class="fas fa-tshirt"></i>
+     </div>
+     <h5 class="card-title">Laundry & Ironing</h5>
+  <p class="card-text text-muted-custom">
+     Professional laundry and ironing services to keep your clothes fresh.
+  </p>
+     <ul class="list-unstyled text-start">
+   <li><i class="fas fa-check text-success me-2"></i>Washing & drying from R120</li>
+       <li><i class="fas fa-check text-success me-2"></i>Professional ironing from R8/item</li>
+        <li><i class="fas fa-check text-success me-2"></i>Delicate fabric care</li>
+         </ul>
+  </div>
+     </div>
+  </div>
+
+     <!-- Errands & Shopping -->
+        <div class="col-lg-4 col-md-6">
+   <div class="card service-card h-100 text-center fade-in-up">
+       <div class="card-body p-4">
+      <div class="service-icon">
+   <i class="fas fa-shopping-bag"></i>
+  </div>
+     <h5 class="card-title">Errands & Shopping</h5>
+      <p class="card-text text-muted-custom">
+      Convenient errand and grocery shopping services at your favourite stores.
+    </p>
+   <ul class="list-unstyled text-start">
+    <li><i class="fas fa-check text-success me-2"></i>Shopping at Pick n Pay, Woolworths, Checkers</li>
+    <li><i class="fas fa-check text-success me-2"></i>Prescription pickup from Clicks, Dis-Chem</li>
+     <li><i class="fas fa-check text-success me-2"></i>Banking errands</li>
+    </ul>
+</div>
+</div>
+         </div>
+  </div>
+
+     <div class="text-center mt-5">
+      <a asp-controller="Services" asp-action="Index" class="btn btn-primary btn-lg btn-rounded">
+      View All Services
+          <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+ <div class="col-lg-6">
+                <img src="~/assets/home/whyus.webp" alt="Why Choose WeCare" class="img-fluid rounded shadow-custom floating">
+       </div>
+            <div class="col-lg-6">
+       <h2 class="display-5 gradient-text mb-4">Why Choose WeCare?</h2>
+      <p class="lead text-muted-custom mb-4">
+    We're more than just a service provider – we're your trusted partner in creating a 
+        comfortable, well-maintained home and caring for your family's needs.
+           </p>
+
+  <div class="row g-4">
+    <div class="col-md-6">
+ <div class="d-flex fade-in-up">
+        <div class="feature-icon me-3"
+          style="width: 60px; height: 60px; font-size: 1.5rem; background: var(--service-gradient-1);">
+           <i class="fas fa-shield-alt"></i>
+       </div>
+       <div>
+      <h6 class="mb-2">Trusted & Insured</h6>
+             <p class="text-muted-custom small">Fully bonded and insured professionals for your peace of mind.</p>
+ </div>
+                 </div>
+           </div>
+
+ <div class="col-md-6">
+      <div class="d-flex fade-in-up">
+          <div class="feature-icon me-3"
+            style="width: 60px; height: 60px; font-size: 1.5rem; background: var(--service-gradient-2);">
+            <i class="fas fa-users"></i>
+           </div>
+           <div>
+  <h6 class="mb-2">Experienced Team</h6>
+        <p class="text-muted-custom small">Skilled professionals with experience in home and care services.</p>
+     </div>
+             </div>
+        </div>
+
+      <div class="col-md-6">
+            <div class="d-flex fade-in-up">
+        <div class="feature-icon me-3"
+       style="width: 60px; height: 60px; font-size: 1.5rem; background: var(--service-gradient-3);">
+  <i class="fas fa-clock"></i>
+     </div>
+       <div>
+         <h6 class="mb-2">Flexible Scheduling</h6>
+            <p class="text-muted-custom small">Services that fit your busy lifestyle and schedule.</p>
+           </div>
+       </div>
+               </div>
+
+       <div class="col-md-6">
+     <div class="d-flex fade-in-up">
+             <div class="feature-icon me-3"
+style="width: 60px; height: 60px; font-size: 1.5rem; background: var(--service-gradient-4);">
+       <i class="fas fa-star"></i>
+     </div>
+         <div>
+              <h6 class="mb-2">Quality Guaranteed</h6>
+      <p class="text-muted-custom small">100% satisfaction guarantee on all our services.</p>
+                 </div>
+   </div>
+  </div>
+  </div>
+ </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section py-5">
+    <div class="container">
+        <div class="row text-center">
+       <div class="col-lg-3 col-md-6">
+  <div class="stat-item fade-in-up">
+   <span class="stat-number">500+</span>
+  <div class="stat-label">Happy Families</div>
+ </div>
+            </div>
+  <div class="col-lg-3 col-md-6">
+   <div class="stat-item fade-in-up">
+            <span class="stat-number">1000+</span>
+  <div class="stat-label">Services Completed</div>
+     </div>
+         </div>
+  <div class="col-lg-3 col-md-6">
+           <div class="stat-item fade-in-up">
+          <span class="stat-number">12</span>
+      <div class="stat-label">Service Categories</div>
+                </div>
+        </div>
+            <div class="col-lg-3 col-md-6">
+       <div class="stat-item fade-in-up">
+    <span class="stat-number">3</span>
+           <div class="stat-label">Years of Excellence</div>
+     </div>
+     </div>
+    </div>
+    </div>
+</section>
+
+<!-- Service Categories Section -->
+<section class="py-5 bg-light-teal">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 gradient-text mb-3">Complete Home Care Solutions</h2>
+            <p class="lead text-muted-custom">From cleaning and cooking to care and companionship</p>
+        </div>
+        
+        <div class="row g-4">
+            <div class="col-lg-3 col-md-6 text-center">
+        <div class="feature-item fade-in-up">
+   <div class="feature-icon mx-auto">
+       <i class="fas fa-broom"></i>
+            </div>
+          <h6 class="text-primary mb-3">Cleaning Services</h6>
+                    <p class="text-muted-custom">House cleaning, deep cleaning, laundry, and event cleanup</p>
+  </div>
+      </div>
+    
+       <div class="col-lg-3 col-md-6 text-center">
+<div class="feature-item fade-in-up">
+          <div class="feature-icon mx-auto">
+     <i class="fas fa-heart"></i>
+   </div>
+   <h6 class="text-primary mb-3">Care Services</h6>
+      <p class="text-muted-custom">Childcare, elderly care, and companionship services</p>
+                </div>
+   </div>
+     
+            <div class="col-lg-3 col-md-6 text-center">
+        <div class="feature-item fade-in-up">
+    <div class="feature-icon mx-auto">
+          <i class="fas fa-utensils"></i>
+         </div>
+          <h6 class="text-primary mb-3">Household Support</h6>
+          <p class="text-muted-custom">Cooking, meal prep, errands, and household driving</p>
+     </div>
+            </div>
+
+     <div class="col-lg-3 col-md-6 text-center">
+             <div class="feature-item fade-in-up">
+  <div class="feature-icon mx-auto">
+              <i class="fas fa-seedling"></i>
+              </div>
+   <h6 class="text-primary mb-3">Outdoor & More</h6>
+                <p class="text-muted-custom">Garden care, pet care, and house sitting services</p>
+         </div>
+       </div>
+  </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row align-items-center">
+        <div class="col-lg-6">
+                <h2 class="display-5 gradient-text mb-4">About WeCare</h2>
+                <p class="lead text-muted-custom mb-4">
+  Founded with a mission to provide comprehensive home and care services, WeCare has been 
+    serving families and households with dedication, professionalism, and genuine care.
+                </p>
+   <p class="text-muted-custom mb-4">
+    Our team of trained professionals covers everything from household cleaning and maintenance 
+   to caregiving and personal assistance, ensuring your home runs smoothly and your family is well cared for.
+  </p>
+    <a asp-controller="About" asp-action="Index" class="btn btn-primary btn-rounded">
+        Learn More About Us
+   <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+          </div>
+          <div class="col-lg-6">
+   <img src="~/assets/home/about.webp" alt="About WeCare" class="img-fluid rounded shadow-custom floating">
+        </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mobile App Section -->
+<section class="cta-section">
+    <div class="container text-center">
+        <div class="row align-items-center">
+     <div class="col-lg-8 mx-auto">
+        <h2 class="display-5 mb-3">Get Our Mobile App</h2>
+      <p class="lead mb-4">
+           Book services, track your service provider, and manage your account on the go 
+        with our easy-to-use mobile app.
+            </p>
+       <div class="row justify-content-center">
+        <div class="col-md-6">
+        <img src="~/assets/appstores.webp" alt="Download from App Stores" class="img-fluid bounce-in"
+         style="max-height: 200px;">
+                 </div>
+              </div>
+            <div class="d-flex justify-content-center gap-3 mt-4">
+      <a href="#" class="btn btn-light btn-lg btn-rounded">
+       <i class="fab fa-apple me-2"></i>
+    Download for iOS
+        </a>
+        <a href="#" class="btn btn-outline-light btn-lg btn-rounded">
+   <i class="fab fa-google-play me-2"></i>
+       Download for Android
+             </a>
+  </div>
+       </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact CTA Section -->
+<section class="py-5">
+    <div class="container text-center">
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+  <h2 class="display-5 gradient-text mb-3">Ready to Get Started?</h2>
+  <p class="lead text-muted-custom mb-4">
+     Contact us today for a free consultation and quote. Let us take care of your household needs 
+                    so you can focus on what matters most to you.
+     </p>
+                <div class="d-flex justify-content-center gap-3">
+        <a asp-controller="Contact" asp-action="Index" class="btn btn-primary btn-lg btn-rounded">
+        <i class="fas fa-phone me-2"></i>
+                Get Free Quote
+    </a>
+           <a href="tel:+1234567890" class="btn btn-outline-primary btn-lg btn-rounded">
+            <i class="fas fa-phone me-2"></i>
+             Call (123) 456-7890
+ </a>
+        </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+   // Enhanced animations on scroll with staggered delays
+        const observerOptions = {
+        threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+        const observer = new IntersectionObserver((entries) => {
+     entries.forEach((entry, index) => {
+  if (entry.isIntersecting) {
+        setTimeout(() => {
+  entry.target.classList.add('fade-in-up');
+}, index * 100); // Staggered animation
+  }
+ });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.service-card, .stat-item, .feature-item').forEach(el => {
+       observer.observe(el);
+ });
+
+        // Add parallax effect to hero background
+   window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+  const heroSection = document.querySelector('.hero-section');
+         if (heroSection) {
+        heroSection.style.transform = `translateY(${scrolled * 0.5}px)`;
+  }
+        });
+
+        // Add interactive hover effects for service cards
+        document.querySelectorAll('.service-card').forEach(card => {
+     card.addEventListener('mouseenter', function() {
+       this.style.transform = 'translateY(-10px) scale(1.02)';
+       });
+            
+   card.addEventListener('mouseleave', function() {
+      this.style.transform = 'translateY(0) scale(1)';
+     });
+  });
+    </script>
+}

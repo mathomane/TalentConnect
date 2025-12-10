@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="AdminBlazorWebApp/AdminBlazorWebApp.csproj" Id="906f4c54-b83b-4be3-9653-64b4d0542c23" />
+  <Project Path="WeCare.CoreLib/WeCare.CoreLib.csproj" Id="31ff9580-b750-46a2-b410-a40bbacfb574" />
+  <Project Path="WeCareMauiApp/WeCareMauiApp.csproj">
+    <Deploy />
+  </Project>
+  <Project Path="WeCareWebApis/WeCareWebApis.csproj" />
+  <Project Path="WeCareWebApp/WeCareWebApp.csproj" />
+</Solution>

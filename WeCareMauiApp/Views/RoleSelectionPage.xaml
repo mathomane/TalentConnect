@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.RoleSelectionPage"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             x:DataType="vm:RoleSelectionViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource OffWhiteLightGray}, Dark={StaticResource Background}}">
+        
+        <!-- Background with subtle gradient pattern -->
+        <Grid.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Color="{AppThemeBinding Light={StaticResource DeepTeal}, Dark={StaticResource Background}}" Offset="0.0" />
+                <GradientStop Color="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource BackgroundSecondary}}" Offset="1.0" />
+            </LinearGradientBrush>
+        </Grid.Background>
+
+        <ScrollView>
+            <VerticalStackLayout Spacing="40" Padding="30,80,30,30">
+                
+                <!-- Logo/Header Section -->
+                <VerticalStackLayout Spacing="25" HorizontalOptions="Center">
+                    <Frame 
+                           BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}" 
+                           CornerRadius="150" 
+                           HeightRequest="300" 
+                           WidthRequest="300"
+                           HasShadow="True"
+                           
+                           Padding="0">
+                        <Image Source="splash.svg"
+                               Aspect="AspectFit"
+                               Background="Transparent"
+                               />
+                    </Frame>
+                    
+                </VerticalStackLayout>
+
+                <!-- WhatsApp-style Role Selection Cards -->
+                <VerticalStackLayout Spacing="15">
+                    <Label Text="Choose Your Role" 
+                           FontSize="20" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}" 
+                           HorizontalOptions="Center" 
+                           Margin="0,10,0,20"/>
+
+                    <!-- Customer Card - Style -->
+                    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}" 
+                           CornerRadius="8" 
+                           HasShadow="True" 
+                           Padding="0"
+                           Margin="10,0"
+                           BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectCustomerCommand}" />
+                        </Frame.GestureRecognizers>
+                        
+                        <Grid ColumnDefinitions="Auto,*,Auto" 
+                              ColumnSpacing="15" 
+                              Padding="20,18">
+                            
+                            <Frame Grid.Column="0" 
+                                   Background="{AppThemeBinding Light={StaticResource PrimaryGradientBrush}, Dark={StaticResource Secondary}}" 
+                                   CornerRadius="22" 
+                                   HeightRequest="44" 
+                                   WidthRequest="44" 
+                                   VerticalOptions="Center"
+                                   Padding="0">
+                                <Image Source="bell.svg"
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"/>
+                            </Frame>
+                            
+                            <VerticalStackLayout Grid.Column="1" 
+                                               VerticalOptions="Center" 
+                                               Spacing="3">
+                                <Label Text="Customer" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+       
+                                       TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurface}}"/>
+                                <Label Text="Looking for reliable caregiver " 
+                                       FontSize="13" 
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" AutomationProperties.IsInAccessibleTree="True"/>
+                            </VerticalStackLayout>
+                            
+                        </Grid>
+                    </Frame>
+
+                    <!-- Worker Card - Style -->
+                    <Frame Background="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}" 
+                           CornerRadius="8" 
+                           HasShadow="True" 
+                           Padding="0"
+                           Margin="10,0"
+                           BorderColor="{AppThemeBinding Light={StaticResource Gray200}, Dark={StaticResource Gray600}}">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding SelectWorkerCommand}" />
+                        </Frame.GestureRecognizers>
+                        
+                        <Grid ColumnDefinitions="Auto,*,Auto" 
+                              ColumnSpacing="15" 
+                              Padding="20,18">
+                            
+                             <Frame Grid.Column="0" 
+                                    Background="{AppThemeBinding Light={StaticResource PrimaryGradientBrush}, Dark={StaticResource Primary}}" 
+                                    CornerRadius="22" 
+                                    HeightRequest="44" 
+                                    WidthRequest="44" 
+                                    VerticalOptions="Center"
+                                    Padding="0">
+                                <Image Source="person.svg"
+                                       HorizontalOptions="Center" 
+                                       VerticalOptions="Center"
+                                       />
+                            </Frame>
+                            
+                            <VerticalStackLayout Grid.Column="1" 
+                                               VerticalOptions="Center" 
+                                               Spacing="3">
+                                <Label Text="Worker" 
+                                       FontSize="16" 
+                                       FontAttributes="Bold" 
+                                       TextColor="{AppThemeBinding Light={StaticResource OnSurface}, Dark={StaticResource OnSurface}}"/>
+                                <Label Text="Offering professional care to the community" 
+                                       FontSize="13" 
+                                       TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}"/>
+                            </VerticalStackLayout>
+                            
+                        </Grid>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Footer -->
+                <VerticalStackLayout Spacing="8" 
+                                   HorizontalOptions="Center" 
+                                   Margin="0,30,0,0">
+                    <Image Source="shield-lock.svg" />
+                    <Label Text=" Your privacy is protected" 
+                           FontSize="12" 
+                           TextColor="{AppThemeBinding Light=#667781, Dark=#8696A0}" 
+                           HorizontalOptions="Center"/>
+                    
+                    <Label Text="Join our secure caring community" 
+                           FontSize="12" 
+                           TextColor="{AppThemeBinding Light=#667781, Dark=#8696A0}" 
+                           HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Indicator -->
+        <Frame IsVisible="{Binding IsBusy}"
+               BackgroundColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark=#0B141A}"
+               VerticalOptions="Center" 
+               HorizontalOptions="Center"
+               CornerRadius="15"
+               Padding="20"
+               BorderColor="{StaticResource Primary}">
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                 Color="{StaticResource Primary}"
+                                 HeightRequest="24"
+                                 WidthRequest="24"/>
+                <Label Text="Loading..." 
+                       VerticalOptions="Center" 
+                       TextColor="{AppThemeBinding Light=white, Dark=#E9EDEF}"
+                       FontSize="14"/>
+            </StackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

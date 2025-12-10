@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.PostJobPage"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             x:DataType="vm:PostJobViewModel"
+             Title="Post a Job"
+             Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="{StaticResource Background}">
+        <ScrollView>
+            <VerticalStackLayout Spacing="20" Padding="20">
+
+                <!-- Header Section -->
+                <Frame BackgroundColor="{StaticResource MutedTeal}" 
+                       CornerRadius="12" 
+                       Padding="20"
+                       HasShadow="True">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Post a New Job" 
+                               FontSize="24" 
+                               FontAttributes="Bold" 
+                               TextColor="White"/>
+                        <Label Text="Fill in the details below to find the perfect caregiver" 
+                               FontSize="14" 
+                               TextColor="White" 
+                               Opacity="0.9"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Job Title -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Job Title *" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="0" 
+                           HasShadow="True">
+                        <Entry Text="{Binding JobTitle}" 
+                               Placeholder="e.g., Elderly Care Assistant" 
+                               FontSize="16"
+                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                               PlaceholderColor="#8E8E93"
+                               Margin="15,0"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Service Type -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Service Type *" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="0" 
+                           HasShadow="True">
+                        <Picker SelectedItem="{Binding SelectedServiceType}"
+                                FontSize="16"
+                                TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                Margin="15,0">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>Personal Care</x:String>
+                                    <x:String>Medical Assistance</x:String>
+                                    <x:String>Companionship</x:String>
+                                    <x:String>Household Help</x:String>
+                                    <x:String>Transportation</x:String>
+                                    <x:String>Meal Preparation</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Description -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Job Description *" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="15" 
+                           HasShadow="True">
+                        <Editor Text="{Binding JobDescription}" 
+                                Placeholder="Describe the care needed, schedule, and any special requirements..." 
+                                FontSize="16"
+                                TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                PlaceholderColor="#8E8E93"
+                                HeightRequest="120"
+                                AutoSize="TextChanges"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Location -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Location *" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="0" 
+                           HasShadow="True">
+                        <Entry Text="{Binding Location}" 
+                               Placeholder="Enter your address or area" 
+                               FontSize="16"
+                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                               PlaceholderColor="#8E8E93"
+                               Margin="15,0"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Pay Rate -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Hourly Rate *" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="0" 
+                           HasShadow="True">
+                        <Entry Text="{Binding HourlyRate}" 
+                               Placeholder="e.g., 25.00" 
+                               Keyboard="Numeric"
+                               FontSize="16"
+                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                               PlaceholderColor="#8E8E93"
+                               Margin="15,0"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Start Date -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Start Date *" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="15" 
+                           HasShadow="True">
+                        <DatePicker Date="{Binding StartDate}"
+                                    MinimumDate="{Binding MinimumDate}"
+                                    FontSize="16"
+                                    TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Duration -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Estimated Duration" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="0" 
+                           HasShadow="True">
+                        <Picker SelectedItem="{Binding Duration}"
+                                FontSize="16"
+                                TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                Margin="15,0">
+                            <Picker.ItemsSource>
+                                <x:Array Type="{x:Type x:String}">
+                                    <x:String>1-2 hours</x:String>
+                                    <x:String>2-4 hours</x:String>
+                                    <x:String>4-8 hours</x:String>
+                                    <x:String>Full day</x:String>
+                                    <x:String>Multiple days</x:String>
+                                    <x:String>Ongoing</x:String>
+                                </x:Array>
+                            </Picker.ItemsSource>
+                        </Picker>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Additional Notes -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Additional Notes" 
+                           FontSize="16" 
+                           FontAttributes="Bold" 
+                           TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+                    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}" 
+                           CornerRadius="12" 
+                           Padding="15" 
+                           HasShadow="True">
+                        <Editor Text="{Binding AdditionalNotes}" 
+                                Placeholder="Any other important information..." 
+                                FontSize="16"
+                                TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"
+                                PlaceholderColor="#8E8E93"
+                                HeightRequest="100"
+                                AutoSize="TextChanges"/>
+                    </Frame>
+                </VerticalStackLayout>
+
+                <!-- Action Buttons -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="15" Margin="0,20,0,40">
+                    <Button Grid.Column="0" 
+                            Text="Cancel" 
+                            BackgroundColor="Transparent" 
+                            TextColor="{StaticResource DarkTealBlue}" 
+                            BorderColor="{StaticResource MutedTeal}" 
+                            BorderWidth="2" 
+                            CornerRadius="25" 
+                            HeightRequest="50" 
+                            FontSize="16" 
+                            FontAttributes="Bold"
+                            Command="{Binding CancelCommand}"/>
+
+                    <Button Grid.Column="1" 
+                            Text="Post Job" 
+                            BackgroundColor="{StaticResource MutedTeal}" 
+                            TextColor="#F0F0F0" 
+                            CornerRadius="25" 
+                            HeightRequest="50" 
+                            FontSize="16" 
+                            FontAttributes="Bold"
+                            Command="{Binding PostJobCommand}"/>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading Indicator -->
+        <Frame IsVisible="{Binding IsBusy}" 
+               VerticalOptions="Center" 
+               HorizontalOptions="Center"
+               BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1C1C1E}"
+               CornerRadius="10"
+               Padding="20">
+            <StackLayout Orientation="Horizontal" Spacing="10">
+                <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                                 Color="#007AFF"/>
+                <Label Text="Posting job..." 
+                       VerticalOptions="Center" 
+                       TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}"/>
+            </StackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

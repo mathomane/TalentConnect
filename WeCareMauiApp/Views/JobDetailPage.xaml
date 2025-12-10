@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+     x:Class="WeCareMauiApp.Views.JobDetailPage"
+      xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+   x:DataType="vm:CustomerDetailViewModel"
+    Title="{Binding Title}">
+
+    <ContentPage.ToolbarItems>
+  <ToolbarItem Text="?" 
+    Order="Primary" 
+       Priority="0"
+   Clicked="OnBurgerMenuClicked"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid BackgroundColor="{AppThemeBinding Light=#F8F9FA, Dark=#1A1A1A}">
+        <ScrollView>
+  <VerticalStackLayout Spacing="20" Padding="20">
+
+      <!-- Customer Profile Card -->
+    <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}" 
+      CornerRadius="15" 
+   HasShadow="True" 
+    Padding="25">
+  
+          <VerticalStackLayout Spacing="20">
+   
+     <!-- Header with Avatar -->
+       <Grid ColumnDefinitions="Auto,*" ColumnSpacing="20">
+    <Frame Grid.Column="0" 
+      BackgroundColor="{AppThemeBinding Light=#E3F2FD, Dark=#1976D2}" 
+        CornerRadius="40" 
+        HeightRequest="80" 
+       WidthRequest="80" 
+    VerticalOptions="Center"
+Padding="0">
+       <Label Text="{Binding Customer.FirstName, StringFormat='{0:U1}'}" 
+       FontSize="32" 
+        FontAttributes="Bold"
+        TextColor="{AppThemeBinding Light=#1976D2, Dark=#FFFFFF}" 
+    HorizontalOptions="Center" 
+     VerticalOptions="Center"/>
+    </Frame>
+     
+         <VerticalStackLayout Grid.Column="1" 
+    VerticalOptions="Center" 
+      Spacing="5">
+       <Label FontSize="24" 
+     FontAttributes="Bold" 
+     TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}">
+    <Label.FormattedText>
+        <FormattedString>
+            <Span Text="{Binding Customer.FirstName}" />
+            <Span Text=" " />
+            <Span Text="{Binding Customer.LastName}" />
+        </FormattedString>
+    </Label.FormattedText>
+</Label>
+     
+    <Label Text="Customer" 
+         FontSize="16" 
+     TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+      
+  <Label Text="{Binding Customer.CreatedAt, StringFormat='Member since {0:MMM yyyy}'}" 
+    FontSize="14" 
+     TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"/>
+      </VerticalStackLayout>
+        </Grid>
+
+        <!-- Contact Information -->
+      <VerticalStackLayout Spacing="15">
+     <Label Text="Contact Information" 
+       FontSize="18" 
+    FontAttributes="Bold" 
+   TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+      
+ <!-- Phone -->
+         <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+<Frame Grid.Column="0" 
+          BackgroundColor="{AppThemeBinding Light=#E8F5E8, Dark=#2E7D32}" 
+       CornerRadius="20" 
+     HeightRequest="40" 
+     WidthRequest="40" 
+        VerticalOptions="Center"
+         Padding="0">
+    <Image Source="phone.png" Aspect="AspectFit" HeightRequest="24" WidthRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+     </Frame>
+ <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+       <Label Text="Phone Number" 
+      FontSize="12" 
+     TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+    <Label Text="{Binding Customer.PhoneNumber}" 
+    FontSize="16" 
+          TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+     </VerticalStackLayout>
+     </Grid>
+         
+   <!-- Location -->
+ <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+         <Frame Grid.Column="0" 
+          BackgroundColor="{AppThemeBinding Light=#FFF3E0, Dark=#F57C00}" 
+   CornerRadius="20" 
+       HeightRequest="40" 
+    WidthRequest="40" 
+    VerticalOptions="Center"
+       Padding="0">
+       <Image Source="geo_alt.png" Aspect="AspectFit" HeightRequest="24" WidthRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+         </Frame>
+      <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+       <Label Text="Location" 
+        FontSize="12" 
+         TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+<Label Text="{Binding Customer.Address}" 
+    FontSize="16" 
+ TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+     </VerticalStackLayout>
+    </Grid>
+        
+         <!-- Address -->
+   <Grid ColumnDefinitions="Auto,*" ColumnSpacing="15">
+      <Frame Grid.Column="0" 
+  BackgroundColor="{AppThemeBinding Light=#F3E5F5, Dark=#7B1FA2}" 
+      CornerRadius="20" 
+        HeightRequest="40" 
+       WidthRequest="40" 
+       VerticalOptions="Center"
+   Padding="0">
+    <Image Source="address.sgv" Aspect="AspectFit" HeightRequest="24" WidthRequest="24" HorizontalOptions="Center" VerticalOptions="Center" />
+      </Frame>
+       <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+      <Label Text="Address" 
+     FontSize="12" 
+          TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+     <Label Text="{Binding Customer.Address}" 
+    FontSize="16" 
+ TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}" 
+      LineBreakMode="WordWrap"/>
+     </VerticalStackLayout>
+       </Grid>
+    </VerticalStackLayout>
+          </VerticalStackLayout>
+        </Frame>
+
+        <!-- Action Buttons -->
+       <VerticalStackLayout Spacing="15">
+        
+      <!-- Contact Button 
+     <Button Text="Contact Customer" 
+   BackgroundColor="{AppThemeBinding Light=#2196F3, Dark=#1976D2}" 
+  TextColor="White" 
+        CornerRadius="25" 
+      HeightRequest="50" 
+     FontSize="16" 
+      FontAttributes="Bold"
+Command="{Binding ContactCustomerCommand}"/> -->
+    
+       <!-- Book Service Button -->
+     <Button Text="Book Service" 
+        BackgroundColor="{AppThemeBinding Light=#4CAF50, Dark=#388E3C}" 
+      TextColor="White" 
+      CornerRadius="25" 
+         HeightRequest="50" 
+       FontSize="16" 
+        FontAttributes="Bold"
+        Command="{Binding BookServiceCommand}"/>
+        </VerticalStackLayout>
+
+    <!-- Recent Activity Card -->
+     <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}" 
+CornerRadius="15" 
+     HasShadow="True" 
+    Padding="20">
+
+         <VerticalStackLayout Spacing="15">
+        <Label Text="Recent Activity" 
+      FontSize="18" 
+         FontAttributes="Bold" 
+          TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+       
+ <Label Text="No recent activity to display" 
+        FontSize="14" 
+        TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}" 
+          HorizontalOptions="Center" 
+     Margin="0,20"/>
+    </VerticalStackLayout>
+      </Frame>
+
+       </VerticalStackLayout>
+        </ScrollView>
+
+     <!-- Loading Indicator -->
+      <Frame IsVisible="{Binding IsBusy}" 
+      VerticalOptions="Center" 
+      HorizontalOptions="Center"
+    BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}"
+      CornerRadius="10"
+      Padding="20">
+     <StackLayout Orientation="Horizontal" Spacing="10">
+         <ActivityIndicator IsRunning="{Binding IsBusy}" 
+     Color="{AppThemeBinding Light=#2196F3, Dark=#64B5F6}"/>
+       <Label Text="Loading customer details..." 
+     VerticalOptions="Center" 
+       TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}"/>
+       </StackLayout>
+     </Frame>
+    </Grid>
+</ContentPage>

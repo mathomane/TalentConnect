@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+          x:Class="WeCareMauiApp.Views.WorkerListPage"
+   xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+ xmlns:models="clr-namespace:WeCare.CoreLib.Models;assembly=WeCare.CoreLib"
+ xmlns:dtos="clr-namespace:WeCare.CoreLib.Models.DTOs;assembly=WeCare.CoreLib"
+  x:DataType="vm:WorkerListViewModel"
+  Title="{Binding Title}"
+ Shell.NavBarIsVisible="False">
+
+    <!-- Add keyboard accelerator for Enter key -->
+    <ContentPage.MenuBarItems>
+      <MenuBarItem>
+   <MenuFlyoutItem Text="Home"
+  Command="{Binding NavigateToHomeCommand}">
+     <MenuFlyoutItem.KeyboardAccelerators>
+    <KeyboardAccelerator Key="Enter" />
+       </MenuFlyoutItem.KeyboardAccelerators>
+        </MenuFlyoutItem>
+      </MenuBarItem>
+  </ContentPage.MenuBarItems>
+  
+   <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark=#1A1A1A}">
+
+   <RefreshView IsRefreshing="{Binding IsBusy}" 
+Command="{Binding LoadWorkersCommand}">
+  
+   <CollectionView ItemsSource="{Binding Workers}" 
+    BackgroundColor="#F0F0F0"
+    SelectionMode="None">
+  <CollectionView.Header>
+     <Frame Grid.Row="0" 
+     Background="{StaticResource PrimaryGradientBrush}"
+  CornerRadius="0" 
+ Padding="20,50,20,20"
+  HasShadow="False">
+      <VerticalStackLayout Spacing="16">
+  <!-- Header with back button -->
+    <Grid ColumnDefinitions="Auto,*,Auto">
+ <!-- Back Button -->
+     <Button Grid.Column="0"
+Text="B"
+     FontSize="16"
+    BackgroundColor="{StaticResource DarkTealBlue}"
+   TextColor="White"
+  WidthRequest="10"
+    HeightRequest="40"
+   CornerRadius="25"
+  Command="{Binding NavigateToHomeCommand}"
+ VerticalOptions="Center"
+  HorizontalOptions="Start"/>
+    
+         <!-- Title -->
+    <Label Grid.Column="1"
+     Text="Nearby Workers" 
+    FontSize="28" 
+         FontAttributes="Bold" 
+    TextColor="White" 
+    VerticalOptions="Center"
+HorizontalOptions="Center"/>
+
+        <!-- Location Info -->
+    <Label Grid.Column="2"
+  Text="📍 Your Area"
+       FontSize="12"
+      TextColor="White"
+    VerticalOptions="Center"
+      HorizontalOptions="End"/>
+ </Grid>
+
+ <!-- Distance Selection Section -->
+    <Frame Background="Transparent" CornerRadius="10" Padding="15" Opacity="0.95" BorderColor="{StaticResource DarkTealBlue}">
+    <VerticalStackLayout Spacing="10">
+    <Label Text="Search Radius" FontSize="16" FontAttributes="Bold" TextColor="White"/>
+      <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+    <StackLayout Grid.Column="0" Orientation="Vertical" Spacing="5">
+      <Label Text="{Binding SelectedDistance, StringFormat='{0:F0} km'}" 
+     FontSize="14" 
+TextColor="{StaticResource White}" 
+    HorizontalOptions="Center"/>
+<Slider x:Name="DistanceSlider"
+       Minimum="1"
+   Maximum="20"
+          Value="{Binding SelectedDistance}"
+ ThumbColor="{StaticResource OffWhiteLightGray}"
+ MinimumTrackColor="{StaticResource DarkTealBlue}"
+    MaximumTrackColor="LightGray"/>
+     </StackLayout>
+      <Button Grid.Column="1"
+       Text="Search"
+BackgroundColor="{StaticResource DarkTealBlue}"
+  TextColor="White"
+     WidthRequest="80"
+  HeightRequest="40"
+     CornerRadius="25"
+          Command="{Binding ConfirmDistanceCommand}"
+  VerticalOptions="Center"/>
+   </Grid>
+
+      <!-- Location Summary -->
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+      <Label Grid.Column="0"
+  Text="{Binding Workers.Count, StringFormat='{0} workers found'}"
+    FontSize="12"
+   TextColor="White"
+         HorizontalOptions="Start"/>
+ <Label Grid.Column="1"
+         Text="{Binding NearbyLocations.Count, StringFormat='{0} locations'}"
+   FontSize="12"
+  TextColor="White"
+      HorizontalOptions="End"/>
+        </Grid>
+   </VerticalStackLayout>
+</Frame>
+
+ </VerticalStackLayout>
+     </Frame>
+ </CollectionView.Header>
+
+      <CollectionView.ItemTemplate>
+ <DataTemplate x:DataType="models:Worker">
+<Grid Padding="20,5">
+        <Frame BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#2D2D2D}" 
+   CornerRadius="12" 
+        HasShadow="True" 
+  Padding="0"
+      Margin="0,5">
+   
+    <Frame.GestureRecognizers>
+  <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:WorkerListViewModel}}, Path=WorkerSelectedCommand}" 
+ CommandParameter="{Binding .}"/>
+  </Frame.GestureRecognizers>
+
+   <Grid RowDefinitions="Auto,Auto" 
+  Padding="20"
+  
+       Background="{StaticResource OffWhiteLightGray}">
+          
+    <!-- Header Row -->
+     <Grid Grid.Row="0" 
+  ColumnDefinitions="Auto,*,Auto" 
+  ColumnSpacing="15">
+  
+<!-- Avatar -->
+     <Frame Grid.Column="0" 
+     BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#F57C00}" 
+CornerRadius="25" 
+  HeightRequest="50" 
+     WidthRequest="50" 
+    VerticalOptions="Center"
+      Padding="0">
+       <Image Source="person.svg"
+HorizontalOptions="Center"/>
+     </Frame>
+  
+      <!-- Worker Info -->
+   <VerticalStackLayout Grid.Column="1" 
+  VerticalOptions="Center" 
+       Spacing="3">
+  <StackLayout Orientation="Horizontal" Spacing="8">
+   <Label FontSize="16" 
+    FontAttributes="Bold" 
+        TextColor="{AppThemeBinding Light=#333333, Dark=#FFFFFF}">
+   <Label.FormattedText>
+  <FormattedString>
+   <Span Text="{Binding FirstName}" />
+    <Span Text=" " />
+      <Span Text="{Binding LastName}" />
+      </FormattedString>
+     </Label.FormattedText>
+     </Label>
+ 
+    <!-- Verification Badge -->
+      <Frame IsVisible="{Binding IsVerified}" 
+         BackgroundColor="{AppThemeBinding Light=#F0F0F0, Dark=#2E7D32}" 
+   CornerRadius="8" 
+    Padding="6,2" 
+   VerticalOptions="Center">
+      <Image Source="patch_check_fill.png" />
+        </Frame>
+      </StackLayout>
+ 
+  <Label Text="{Binding Address}" 
+       FontSize="14" 
+  TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+  
+     <Label Text="{Binding PhoneNumber}" 
+ FontSize="12" 
+ TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}"/>
+    </VerticalStackLayout>
+ 
+       <!-- Rating/Distance -->
+        <StackLayout Grid.Column="2" 
+      VerticalOptions="Center"
+  Spacing="4">
+       <Label Text="{Binding UserId}" 
+           FontSize="14" 
+       TextColor="{AppThemeBinding Dark=#FFB74D}" 
+           HorizontalOptions="Center"/>
+            <!-- Distance will be shown in Bio now -->
+        </StackLayout>
+     </Grid>
+
+      <!-- Skills Row -->
+ <VerticalStackLayout Grid.Row="1" 
+    Margin="0,10,0,0" 
+   Spacing="5">
+ 
+  <!-- Skills Heading -->
+<Label Text="Skills:" 
+  FontSize="12" 
+        FontAttributes="Bold" 
+    TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}"/>
+
+ <!-- Skills Section -->
+  <Label Text="{Binding Skills}" 
+      FontSize="12" 
+    TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}" 
+LineBreakMode="WordWrap"/>
+<!-- Bio Section (now includes distance) -->
+       <Label Text="{Binding Bio}" 
+  FontSize="11" 
+   TextColor="{AppThemeBinding Light=#999999, Dark=#999999}" 
+     LineBreakMode="WordWrap" 
+    MaxLines="4"/>
+        </VerticalStackLayout>
+    </Grid>
+  </Frame>
+  </Grid>
+   </DataTemplate>
+    </CollectionView.ItemTemplate>
+
+        <CollectionView.EmptyView>
+      <StackLayout VerticalOptions="Center" 
+  HorizontalOptions="Center" 
+    Padding="50">
+
+   <Image Source="geo_alt.png"
+          HeightRequest="55"/>
+   <Label Text="No workers found in your area" 
+ FontSize="18" 
+   TextColor="{AppThemeBinding Light=#666666, Dark=#CCCCCC}" 
+ HorizontalOptions="Center" 
+    Margin="0,10,0,5"/>
+ <Label Text="Try increasing the search radius or check back later" 
+        FontSize="12" 
+         TextColor="{AppThemeBinding Light=#888888, Dark=#AAAAAA}" 
+   HorizontalOptions="Center"/>
+    </StackLayout>
+   </CollectionView.EmptyView>
+
+      </CollectionView>
+    </RefreshView>
+
+    <!-- Loading Indicator -->
+  <Frame IsVisible="{Binding IsBusy}" 
+   Background="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark=#80000000}" 
+     VerticalOptions="Center" 
+    HorizontalOptions="Center"
+      CornerRadius="10"
+           Padding="20">
+ <StackLayout Orientation="Horizontal" Spacing="10">
+    <ActivityIndicator IsRunning="{Binding IsBusy}" 
+  Color="{AppThemeBinding Light={StaticResource MutedTeal}, Dark=#FFB74D}"/>
+      <Label Text="Finding workers in your area..." 
+  VerticalOptions="Center" 
+   TextColor="{AppThemeBinding Light=white, Dark=#FFFFFF}"/>
+       </StackLayout>
+        </Frame>
+    </Grid>
+</ContentPage>

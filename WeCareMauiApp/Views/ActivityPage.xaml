@@ -1,0 +1,310 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WeCareMauiApp.Views.ActivityPage"
+             xmlns:vm="clr-namespace:WeCareMauiApp.ViewModels"
+             xmlns:models="clr-namespace:WeCare.CoreLib.Models;assembly=WeCare.CoreLib"
+             x:DataType="vm:ActivityViewModel"
+             Title="{Binding Title}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid BackgroundColor="{AppThemeBinding Light={StaticResource Background}, Dark={StaticResource Background}}">
+        <Grid RowDefinitions="Auto,*">
+            <Frame Grid.Row="0"
+                   Background="{AppThemeBinding Light={StaticResource PrimaryGradientBrush}, Dark={StaticResource PrimaryGradientBrush}}"
+                   CornerRadius="0"
+                   Padding="20,50,20,20"
+                   HasShadow="True">
+                <VerticalStackLayout Spacing="15">
+                    <!-- Title only (removed application viewing buttons) -->
+                    <Label Text="{Binding IsWorker, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Jobs|Bookings'}"
+                           FontSize="28"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+
+                    <!-- Tab Buttons -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="5">
+                        <Button Grid.Column="0"
+                                Text="{Binding IsWorker, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Pending|Applications'}"
+                                BackgroundColor="{Binding SelectedTabIndex, Converter={StaticResource TabIndexToColorConverter}, ConverterParameter=0}"
+                                TextColor="{Binding SelectedTabIndex, Converter={StaticResource TabIndexToTextColorConverter}, ConverterParameter=0}"
+                                CornerRadius="15"
+                                FontSize="12"
+                                Padding="8,6"
+                                Clicked="OnTabClicked"
+                                x:Name="Tab0Button" />
+                        <Button Grid.Column="1"
+                                Text="{Binding IsWorker, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Confirmed Jobs| Confirmed'}"
+                                BackgroundColor="{Binding SelectedTabIndex, Converter={StaticResource TabIndexToColorConverter}, ConverterParameter=1}"
+                                TextColor="{Binding SelectedTabIndex, Converter={StaticResource TabIndexToTextColorConverter}, ConverterParameter=1}"
+                                CornerRadius="15"
+                                FontSize="12"
+                                Padding="8,6"
+                                Clicked="OnTabClicked"
+                                x:Name="Tab1Button" />
+                        <Button Grid.Column="2"
+                                Text="Completed"
+                                BackgroundColor="{Binding SelectedTabIndex, Converter={StaticResource TabIndexToColorConverter}, ConverterParameter=2}"
+                                TextColor="{Binding SelectedTabIndex, Converter={StaticResource TabIndexToTextColorConverter}, ConverterParameter=2}"
+                                CornerRadius="15"
+                                FontSize="12"
+                                Padding="8,6"
+                                Clicked="OnTabClicked"
+                                x:Name="Tab2Button" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Existing tab content preserved -->
+            <ScrollView Grid.Row="1" Padding="20,10">
+                <StackLayout>
+                    <!-- Upcoming / Applications Tab -->
+                    <VerticalStackLayout IsVisible="{Binding SelectedTabIndex, Converter={StaticResource IntToBoolConverter}, ConverterParameter=0}">
+                        
+                        <!-- Worker sees Pending Jobs -->
+                        <StackLayout IsVisible="{Binding IsWorker}">
+                            <Label Text="Your Pending Jobs"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                   Margin="0,10,0,15" />
+                            <CollectionView ItemsSource="{Binding UpcomingJobs}" BackgroundColor="Transparent" SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:Job">
+                                        <Grid Padding="0,0,0,15">
+                                            <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                                                   CornerRadius="12"
+                                                   Padding="16"
+                                                   HasShadow="True">
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=JobSelectedCommand}" CommandParameter="{Binding .}" />
+                                                </Frame.GestureRecognizers>
+                                                <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                                                    <Frame Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}" CornerRadius="20" HeightRequest="40" WidthRequest="40" Padding="0" VerticalOptions="Start">
+                                                        <Label FontSize="20" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                                                    </Frame>
+                                                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                                        <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+                                                        <Label Text="{Binding Description}" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" LineBreakMode="WordWrap" MaxLines="2" />
+                                                        <Label Text="{Binding Location}" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}" />
+                                                        <Label Text="{Binding ProposedAmount, StringFormat='R{0:F0}/hour'}" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource Accent}}" />
+                                                    </VerticalStackLayout>
+                                                    <VerticalStackLayout Grid.Column="2" VerticalOptions="Start" HorizontalOptions="End" Spacing="5">
+                                                        <Label Text="{Binding StartTime, StringFormat='{0:MMM dd}'}" FontSize="12" TextColor="#8E8E93" HorizontalOptions="End" />
+                                                        <Label Text="{Binding StartTime, StringFormat='{0:HH:mm}'}" FontSize="10" TextColor="#8E8E93" HorizontalOptions="End" />
+                                                        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource LightTealAqua}, Dark={StaticResource DarkSlate}}" CornerRadius="8" Padding="6,2" HorizontalOptions="End">
+                                                            <Label Text="{Binding Status}" FontSize="8" TextColor="White" FontAttributes="Bold" />
+                                                        </Frame>
+                                                    </VerticalStackLayout>
+                                                </Grid>
+                                            </Frame>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                                <CollectionView.EmptyView>
+                                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="50">
+                                        <Label Text="No pending jobs" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" HorizontalOptions="Center" Margin="0,10,0,5" />
+                                        <Label Text="Your scheduled jobs will appear here" FontSize="14" TextColor="#8E8E93" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                                    </StackLayout>
+                                </CollectionView.EmptyView>
+                            </CollectionView>
+                        </StackLayout>
+
+                        <!-- Customer sees Job Applications -->
+                        <StackLayout IsVisible="{Binding IsCustomer}">
+                            <Label Text="Job Applications"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}"
+                                   Margin="0,10,0,15" />
+                            <CollectionView ItemsSource="{Binding JobApplications}" BackgroundColor="Transparent" SelectionMode="None">
+                                <CollectionView.ItemTemplate>
+                                    <DataTemplate x:DataType="models:JobApplication">
+                                        <Grid Padding="0,0,0,12">
+                                            <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}"
+                                                   CornerRadius="12"
+                                                   Padding="16"
+                                                   HasShadow="True">
+                                                <Frame.GestureRecognizers>
+                                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=ViewApplicationDetailsCommand}" 
+                                                                          CommandParameter="{Binding .}" />
+                                                </Frame.GestureRecognizers>
+                                                
+                                                <Grid RowDefinitions="Auto,Auto" RowSpacing="12">
+                                                    <!-- Main Info Row -->
+                                                    <Grid Grid.Row="0" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+                                                        <!-- Worker Avatar -->
+                                                        <Frame Grid.Column="0" 
+                                                               BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}" 
+                                                               CornerRadius="25" 
+                                                               HeightRequest="50" 
+                                                               WidthRequest="50" 
+                                                               Padding="0" 
+                                                               VerticalOptions="Center">
+                                                            <Label Text="{Binding Worker.FirstName, StringFormat='{0:C}'}" 
+                                                                   FontSize="20" 
+                                                                   TextColor="White" 
+                                                                   FontAttributes="Bold"
+                                                                   HorizontalOptions="Center" 
+                                                                   VerticalOptions="Center" />
+                                                        </Frame>
+
+                                                        <!-- Worker Name & Job Title -->
+                                                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                                            <!-- Worker Name -->
+                                                            <Label FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}">
+                                                                <Label.FormattedText>
+                                                                    <FormattedString>
+                                                                        <Span Text="{Binding Worker.FirstName}" />
+                                                                        <Span Text=" " />
+                                                                        <Span Text="{Binding Worker.LastName}" />
+                                                                    </FormattedString>
+                                                                </Label.FormattedText>
+                                                            </Label>
+                                                            
+                                                            <!-- Job Title -->
+                                                            <Label Text="{Binding Job.Title}" 
+                                                                   FontSize="13" 
+                                                                   TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}" 
+                                                                   LineBreakMode="TailTruncation"
+                                                                   MaxLines="1" />
+                                                        </VerticalStackLayout>
+
+                                                        <!-- Proposed Rate -->
+                                                        <VerticalStackLayout Grid.Column="2" HorizontalOptions="End" VerticalOptions="Center">
+                                                            <Label Text="{Binding ProposedRate, StringFormat='R{0:F0}'}" 
+                                                                   FontSize="18" 
+                                                                   FontAttributes="Bold" 
+                                                                   TextColor="{AppThemeBinding Light={StaticResource DarkTealBlue}, Dark={StaticResource Primary}}" 
+                                                                   HorizontalOptions="End" />
+                                                            <Label Text="per hour" 
+                                                                   FontSize="9" 
+                                                                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" 
+                                                                   HorizontalOptions="End" />
+                                                        </VerticalStackLayout>
+                                                    </Grid>
+
+                                                    <!-- Action Buttons Row -->
+                                                    <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10">
+                                                        <Button Grid.Column="0"
+                                                                Text="Accept"
+                                                                BackgroundColor="{AppThemeBinding Light={StaticResource BrightGreen}, Dark={StaticResource Success}}"
+                                                                TextColor="White"
+                                                                CornerRadius="8"
+                                                                FontSize="14"
+                                                                FontAttributes="Bold"
+                                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=AcceptApplicationCommand}"
+                                                                CommandParameter="{Binding .}" />
+                                                        <Button Grid.Column="1"
+                                                                Text="Reject"
+                                                                BackgroundColor="{AppThemeBinding Light={StaticResource Gray300}, Dark={StaticResource Gray700}}"
+                                                                TextColor="{AppThemeBinding Light={StaticResource Gray700}, Dark={StaticResource Gray300}}"
+                                                                CornerRadius="8"
+                                                                FontSize="14"
+                                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=RejectApplicationCommand}"
+                                                                CommandParameter="{Binding .}" />
+                                                    </Grid>
+                                                </Grid>
+                                            </Frame>
+                                        </Grid>
+                                    </DataTemplate>
+                                </CollectionView.ItemTemplate>
+                                <CollectionView.EmptyView>
+                                    <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="50" Margin="0,50,0,0">
+                                        <Label Text="📋" FontSize="48" HorizontalOptions="Center" Margin="0,0,0,10" />
+                                        <Label Text="No Applications Yet" 
+                                               FontSize="18" 
+                                               FontAttributes="Bold" 
+                                               TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" 
+                                               HorizontalOptions="Center" 
+                                               Margin="0,0,0,5" />
+                                        <Label Text="Workers who apply to your jobs will appear here" 
+                                               FontSize="14" 
+                                               TextColor="#8E8E93" 
+                                               HorizontalOptions="Center" 
+                                               HorizontalTextAlignment="Center" />
+                                    </StackLayout>
+                                </CollectionView.EmptyView>
+                            </CollectionView>
+                        </StackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Active / Available -->
+                    <VerticalStackLayout IsVisible="{Binding SelectedTabIndex, Converter={StaticResource IntToBoolConverter}, ConverterParameter=1}">
+                        <Label Text="{Binding IsWorker, Converter={StaticResource BoolToTextConverter}, ConverterParameter='Confirmed Jobs|Accepted Applications'}" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}" Margin="0,10,0,15" />
+                        <CollectionView ItemsSource="{Binding ActiveJobs}" BackgroundColor="Transparent" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Job">
+                                    <Grid Padding="0,0,0,15">
+                                        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}" CornerRadius="12" Padding="16" HasShadow="True">
+                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                                    <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+                                                    <Label Text="{Binding Description}" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" LineBreakMode="WordWrap" MaxLines="2" />
+                                                    <Label Text="{Binding Address}" FontSize="12" TextColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}" />
+                                                    <Label Text="{Binding ProposedAmount, StringFormat='R{0:F0}/hour'}" FontSize="14" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource MutedTeal}, Dark={StaticResource Accent}}" />
+                                                </VerticalStackLayout>
+                                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Center" HorizontalOptions="End" Spacing="5" IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=IsWorker}">
+                                                    <Button Text="Apply" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}" TextColor="{AppThemeBinding Light={StaticResource OnPrimary}, Dark={StaticResource OnPrimary}}" CornerRadius="15" FontSize="12" Padding="15,6" Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=ApplyForJobCommand}" CommandParameter="{Binding .}" />
+                                                    <Label Text="{Binding StartTime, StringFormat='{0:MMM dd}'}" FontSize="10" TextColor="#8E8E93" HorizontalOptions="End" />
+                                                </VerticalStackLayout>
+                                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Start" HorizontalOptions="End" Spacing="5" IsVisible="{Binding Source={RelativeSource AncestorType={x:Type vm:ActivityViewModel}}, Path=IsCustomer}">
+                                                    <Label Text="{Binding StartTime, StringFormat='{0:MMM dd}'}" FontSize="12" TextColor="#8E8E93" HorizontalOptions="End" />
+                                                    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Secondary}, Dark={StaticResource Secondary}}" CornerRadius="8" Padding="6,2" HorizontalOptions="End">
+                                                        <Label Text="{Binding Status}" FontSize="8" TextColor="White" FontAttributes="Bold" />
+                                                    </Frame>
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </Frame>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                            <CollectionView.EmptyView>
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="50">
+                                    <Label Text="No active jobs" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" HorizontalOptions="Center" Margin="0,10,0,5" />
+                                    <Label Text="Available jobs will appear here" FontSize="14" TextColor="#8E8E93" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+                            </CollectionView.EmptyView>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <!-- Completed -->
+                    <VerticalStackLayout IsVisible="{Binding SelectedTabIndex, Converter={StaticResource IntToBoolConverter}, ConverterParameter=2}">
+                        <Label Text="Completed Jobs" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource OnBackground}, Dark={StaticResource OnBackground}}" Margin="0,10,0,15" />
+                        <CollectionView ItemsSource="{Binding CompletedBookings}" BackgroundColor="Transparent" SelectionMode="None">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:Booking">
+                                    <Grid Padding="0,0,0,15">
+                                        <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Surface}, Dark={StaticResource SurfaceVariant}}" CornerRadius="12" Padding="16" HasShadow="True" Opacity="0.8">
+                                            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="15">
+                                                <Frame Grid.Column="0" BackgroundColor="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource Accent}}" CornerRadius="20" HeightRequest="40" WidthRequest="40" Padding="0" VerticalOptions="Start">
+                                                    <Label  FontSize="20" TextColor="White" HorizontalOptions="Center" VerticalOptions="Center" />
+                                                </Frame>
+                                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                                                    <Label Text="{Binding Service}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" />
+                                                    <Label Text="{Binding SpecialRequirements}" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray400}}" LineBreakMode="WordWrap" MaxLines="2" />
+                                                </VerticalStackLayout>
+                                                <VerticalStackLayout Grid.Column="2" VerticalOptions="Start" HorizontalOptions="End" Spacing="5">
+                                                    <Label Text="{Binding StartTime, StringFormat='{0:MMM dd, yyyy}'}" FontSize="12" TextColor="#8E8E93" HorizontalOptions="End" />
+                                                    <Frame BackgroundColor="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource Accent}}" CornerRadius="8" Padding="6,2" HorizontalOptions="End">
+                                                        <Label Text="Completed" FontSize="8" TextColor="White" FontAttributes="Bold" />
+                                                    </Frame>
+                                                </VerticalStackLayout>
+                                            </Grid>
+                                        </Frame>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                            <CollectionView.EmptyView>
+                                <StackLayout VerticalOptions="Center" HorizontalOptions="Center" Padding="50">
+                                    <Label Text="No completed jobs" FontSize="18" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#000000, Dark=#FFFFFF}" HorizontalOptions="Center" Margin="0,10,0,5" />
+                                    <Label Text="Your completed jobs will appear here" FontSize="14" TextColor="#8E8E93" HorizontalOptions="Center" HorizontalTextAlignment="Center" />
+                                </StackLayout>
+                            </CollectionView.EmptyView>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </StackLayout>
+            </ScrollView>
+        </Grid>
+    </Grid>
+</ContentPage>

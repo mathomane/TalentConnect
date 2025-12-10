@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - WeCare South Africa</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/WeCareWebApp.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+ <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm fixed-top">
+     <div class="container">
+<a class="navbar-brand d-flex align-items-center" asp-area="" asp-controller="Home" asp-action="Index">
+      <i class="fas fa-heart text-primary me-2"></i>
+        <span class="fw-bold text-primary">WeCare</span>
+           </a>
+         
+       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+       aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+         <span class="navbar-toggler-icon"></span>
+      </button>
+     
+  <div class="collapse navbar-collapse" id="navbarNav">
+     <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+     <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+   </li>
+      <li class="nav-item">
+        <a class="nav-link" asp-area="" asp-controller="Services" asp-action="Index">Services</a>
+          </li>
+          <li class="nav-item dropdown">
+ <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" 
+    data-bs-toggle="dropdown" aria-expanded="false">
+       About
+     </a>
+      <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+        <li><a class="dropdown-item" asp-area="" asp-controller="About" asp-action="Index">About Us</a></li>
+      <li><a class="dropdown-item" asp-area="" asp-controller="About" asp-action="Mission">Our Mission</a></li>
+          <li><a class="dropdown-item" asp-area="" asp-controller="About" asp-action="Team">Our Team</a></li>
+   </ul>
+         </li>
+          <li class="nav-item">
+  <a class="nav-link" asp-area="" asp-controller="Contact" asp-action="Index">Contact</a>
+ </li>
+      </ul>
+  
+    <div class="d-flex align-items-center">
+<a href="#" class="btn btn-outline-primary me-2">
+ <i class="fas fa-mobile-alt me-1"></i>
+     Get Our App
+    </a>
+          <a href="tel:+27123456789" class="btn btn-primary">
+  <i class="fas fa-phone me-1"></i>
+      Call +27 12 345 6789
+           </a>
+           </div>
+   </div>
+</div>
+    </nav>
+    </header>
+
+    <main role="main" style="padding-top: 76px;">
+      @RenderBody()
+    </main>
+
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row">
+       <div class="col-lg-4 mb-4">
+         <div class="d-flex align-items-center mb-3">
+          <i class="fas fa-heart text-primary me-2 fs-4"></i>
+       <h5 class="text-primary fw-bold mb-0">WeCare</h5>
+      </div>
+   <p class="text-light-emphasis">
+     Your trusted partner for comprehensive home and care services. 
+  We care about your home, your family, and your peace of mind with true Ubuntu spirit.
+</p>
+      <div class="mb-3">
+      <p class="text-light-emphasis mb-1">
+  <i class="fas fa-map-marker-alt me-2"></i>
+ Cape Town • Johannesburg • Durban • Pretoria
+   </p>
+         <p class="text-light-emphasis mb-1">
+            <i class="fas fa-phone me-2"></i>
+           +27 12 345 6789
+     </p>
+  <p class="text-light-emphasis mb-1">
+   <i class="fas fa-envelope me-2"></i>
+        info@wecare.co.za
+          </p>
+        </div>
+       <div class="d-flex gap-3">
+     <a href="#" class="text-primary fs-5"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-primary fs-5"><i class="fab fa-instagram"></i></a>
+  <a href="#" class="text-primary fs-5"><i class="fab fa-twitter"></i></a>
+  <a href="#" class="text-primary fs-5"><i class="fab fa-linkedin"></i></a>
+    </div>
+      </div>
+       
+        <div class="col-lg-2 col-md-6 mb-4">
+     <h6 class="text-primary mb-3">Cleaning Services</h6>
+         <ul class="list-unstyled">
+       <li><a href="#" class="text-light-emphasis text-decoration-none">House Cleaning from R250</a></li>
+          <li><a href="#" class="text-light-emphasis text-decoration-none">Deep Cleaning from R350</a></li>
+  <li><a href="#" class="text-light-emphasis text-decoration-none">Laundry & Ironing from R120</a></li>
+        <li><a href="#" class="text-light-emphasis text-decoration-none">Event Cleaning from R500</a></li>
+          </ul>
+       </div>
+                
+    <div class="col-lg-2 col-md-6 mb-4">
+          <h6 class="text-primary mb-3">Care Services</h6>
+ <ul class="list-unstyled">
+   <li><a href="#" class="text-light-emphasis text-decoration-none">Childcare from R150/hour</a></li>
+ <li><a href="#" class="text-light-emphasis text-decoration-none">Elderly Care from R180/hour</a></li>
+        <li><a href="#" class="text-light-emphasis text-decoration-none">Animal Care from R120</a></li>
+   <li><a href="#" class="text-light-emphasis text-decoration-none">House Sitting from R400/day</a></li>
+     </ul>
+  </div>
+     
+       <div class="col-lg-4 mb-4">
+     <h6 class="text-primary mb-3">WeCare Mobile App</h6>
+  <p class="text-light-emphasis">
+    Download our app to book services, track progress, and manage your account on the go. 
+  Available across all provinces.
+   </p>
+    <div class="d-flex gap-2 mb-3">
+        <a href="#" class="btn btn-outline-light btn-sm">
+        <i class="fab fa-apple me-1"></i> App Store
+   </a>
+       <a href="#" class="btn btn-outline-light btn-sm">
+ <i class="fab fa-google-play me-1"></i> Google Play
+        </a>
+          </div>
+         <p class="text-light-emphasis small">
+   <strong>Service Areas:</strong><br>
+ Western Cape • Gauteng • KwaZulu-Natal • Eastern Cape • Free State • Limpopo • Mpumalanga • Northern Cape • North West
+           </p>
+ </div>
+  </div>
+    
+            <hr class="border-secondary my-4">
+       
+ <div class="row align-items-center">
+    <div class="col-md-6">
+          <p class="text-light-emphasis mb-0">
+ &copy; 2025 WeCare. All rights reserved. | Reg No: 2019/123456/07
+      </p>
+  </div>
+       <div class="col-md-6 text-md-end">
+ <a href="#" class="text-light-emphasis text-decoration-none me-3">Privacy Policy</a>
+   <a href="#" class="text-light-emphasis text-decoration-none me-3">Terms of Service</a>
+ <a href="#" class="text-light-emphasis text-decoration-none">POPIA Compliance</a>
+   </div>
+   </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
